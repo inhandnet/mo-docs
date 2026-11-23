@@ -6,18 +6,35 @@ sidebar_position: 5
 
 TIDL provides a Python interface for working with ONNX and TensorFlow Lite
 models. By using these APIs, your application offloads inference to the
-C7x-MMA for accelerated execution, without leaving the runtime it already
-uses.
+C7x-MMA for accelerated execution, while its inference code stays on the
+standard runtime API.
 
-The TIDL packages are installed for Python 3.12. Where a path has to be written
-out — a shebang, a service file — use `/usr/bin/python3.12`, not
-`/usr/bin/python3`.
+The TIDL packages are installed for Python 3.12, not the `/usr/bin/python3`
+Debian ships. Inference on the C7x-MMA also needs root:
+
+```bash
+sudo /usr/bin/python3.12 infer_onnx.py
+```
+
+Without `sudo` the session fails on creation, with the same message a version
+mismatch produces:
+
+```text
+onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 :
+FAIL : Create state function failed. Return value:-1
+```
 
 ## Python APIs
 
 Each runtime takes TIDL a different way: ONNX Runtime through an execution
 provider, TFLite Runtime through a delegate. Both read the artifacts you
-transferred from the PC.
+transferred from the PC, at the destination
+[Run your first NPU demo](../../getting-started/first-npu-demo.mdx) unpacks
+them to.
+
+TI's repository also provides runtime wrapper APIs — `ONNXRT`, `TFLiteRT`,
+`TIDLRT` and `TVMRT` — one common set of calls across all four runtimes,
+which its own examples use.
 
 ### ONNX Runtime
 
@@ -25,36 +42,57 @@ ONNX models run through ONNX Runtime with TIDL as the execution provider.
 Point it at the artifacts directory, and pair it with the CPU provider, which
 runs any node TIDL did not take:
 
-```python
+```python title="infer_onnx.py"
+import numpy as np
 import onnxruntime as ort
 
+examples = "/opt/edgeai-tidl-tools/runtimes/examples"
+key = "cl-ort-resnet18-v1"
+artifacts = f"{examples}/model-artifacts/{key}/artifacts"
+
 session = ort.InferenceSession(
-    "model.onnx",
+    f"{examples}/data/models/resnet18_opset9.onnx",
     providers=["TIDLExecutionProvider", "CPUExecutionProvider"],
-    provider_options=[{"artifacts_folder": "artifacts/"}, {}],
+    provider_options=[{"artifacts_folder": artifacts}, {}],
 )
-outputs = session.run(None, {session.get_inputs()[0].name: input_tensor})
+
+name = session.get_inputs()[0].name
+outputs = session.run(None, {name: np.zeros([1, 3, 224, 224], np.float32)})
+print(outputs[0].shape)
 ```
+
+It prints the output shape, `(1, 1000)`.
 
 ### TFLite Runtime
 
 TensorFlow Lite models run through TFLite Runtime with TIDL as the delegate.
 It takes the same `artifacts_folder`:
 
-```python
+```python title="infer_tflite.py"
+import numpy as np
 import tflite_runtime.interpreter as tflite
 
+examples = "/opt/edgeai-tidl-tools/runtimes/examples"
+key = "cl-tfl-mobilenet_v1_1.0_224"
+artifacts = f"{examples}/model-artifacts/{key}/artifacts"
+
 interpreter = tflite.Interpreter(
-    model_path="model.tflite",
+    model_path=f"{examples}/data/models/mobilenet_v1_1.0_224.tflite",
     experimental_delegates=[
         tflite.load_delegate(
             "/usr/lib/libtidl_tfl_delegate.so",
-            {"artifacts_folder": "artifacts/"},
+            {"artifacts_folder": artifacts},
         )
     ],
 )
 interpreter.allocate_tensors()
+
+inp = interpreter.get_input_details()[0]
+interpreter.set_tensor(inp["index"], np.zeros(inp["shape"], inp["dtype"]))
+interpreter.invoke()
+
+out = interpreter.get_output_details()[0]
+print(interpreter.get_tensor(out["index"]).shape)
 ```
 
-TI's repository also has wrapper classes, `ONNXRT` and `TFLiteRT`, which TI's
-own examples use to drive four runtimes through one interface.
+It prints the output shape, `(1, 1001)`.
