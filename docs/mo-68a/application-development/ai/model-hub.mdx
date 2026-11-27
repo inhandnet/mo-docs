@@ -1,9 +1,61 @@
 ---
 title: "Pre-compiled models"
-description: "Mo 68A: Models included in the image."
+description: "Mo 68A: the models the image ships under /opt/model_zoo, and how fast each one runs."
 sidebar_position: 2
 ---
 
-Mo 68A: Models included in the image.
+The image ships models under `/opt/model_zoo`, already compiled for the C7x-MMA
+and ready to run inference.
 
-<ComingSoon />
+Run one from the command line:
+
+```bash
+sudo python3 benchmark-inference-mo68a.py \
+  /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416
+```
+
+[Performance & benchmarks](./benchmarks.mdx) covers the script.
+[Inference APIs](./inference-apis.mdx) covers calling a model from your own code.
+
+## Detection, pose and segmentation, in milliseconds
+
+| Model | Task | Dataset | Input | C7x-MMA (ms) |
+|---|---|---|---|---|
+| `ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416` | Object detection | COCO | 416 × 416 | 5.09 |
+| `ONR-OD-8020-ssd-lite-mobv2-mmdet-coco-512x512` | Object detection | COCO | 512 × 512 | 8.18 |
+| `ONR-OD-8220-yolox-s-lite-mmdet-coco-640x640` | Object detection | COCO | 640 × 640 | 13.20 |
+| `ONR-OD-8420-yolox-s-lite-mmdet-widerface-640x640` | Face detection | WIDER FACE | 640 × 640 | 11.63 |
+| `ONR-KD-7060-human-pose-yolox-s-640x640` | Human pose | COCO | 640 × 640 | 14.04 |
+| `ONR-SS-8690-fpnlite-aspp-regnetx400mf-ade20k32-384x384` | Semantic segmentation | ADE20K 32-class | 384 × 384 | 9.64 |
+| `ONR-SS-8610-deeplabv3lite-mobv2-ade20k32-512x512` | Semantic segmentation | ADE20K 32-class | 512 × 512 | 11.00 |
+| `ONR-SS-7618-deeplabv3lite-mobv2-qat-robokit-768x432` | Semantic segmentation | TI Robokit | 768 × 432 | 16.87 |
+
+Measurement conditions:
+
+- One Mo 68A with TIDL `11_02_17_00`.
+- Each inference time is the median of 100 calls.
+- All-zero input, so the times cover the graph, not detection quality.
+- Every model was fully offloaded to the C7x-MMA.
+
+## What a pre-compiled model holds
+
+Each model is a self-contained directory, and its name is what you pass on the
+command line:
+
+```text
+ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416/
+├── model/        the model and its metadata
+├── artifacts/    the compiled TIDL artifacts
+├── config.yaml   the compile configuration
+├── dataset.yaml  what the output classes mean
+├── param.yaml    pre- and postprocessing, task type
+├── source.json   where the model came from
+└── run.log       the compile log
+```
+
+## Where they come from
+
+[mo-models](https://github.com/inhandnet/mo-models) is the model catalog:
+the models picked from
+[edgeai-modelzoo](https://github.com/TexasInstruments/edgeai-tensorlab/tree/r11.2/edgeai-modelzoo),
+the firmware versions that ship them, and the measurement records.
