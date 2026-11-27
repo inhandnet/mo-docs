@@ -28,18 +28,27 @@ Measurement conditions:
 
 ## Reproduce these inference times
 
+The board does not ship the script. It lives in
+[mo-models](https://github.com/inhandnet/mo-models), the catalog of the models
+compiled for Mo 68A, next to the records behind the table above:
+
+```bash
+git clone --depth 1 https://github.com/inhandnet/mo-models.git
+cd mo-models/products/mo68a/benchmarks
+```
+
 Run via the C7x-MMA:
 
 ```bash
 sudo python3 benchmark-inference-mo68a.py \
-  /opt/model_zoo/od-8200_onnxrt_coco_edgeai-mmdet_yolox_nano_lite_416x416_20220214_model_onnx
+  /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416
 ```
 
 Run via the Cortex-A72 cores:
 
 ```bash
 sudo python3 benchmark-inference-mo68a.py \
-  /opt/model_zoo/od-8200_onnxrt_coco_edgeai-mmdet_yolox_nano_lite_416x416_20220214_model_onnx \
+  /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416 \
   --cpu
 ```
 
