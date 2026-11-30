@@ -1,10 +1,10 @@
 ---
 title: "Performance & benchmarks"
-description: "Mo 68A: measured inference times for three detection models, and how to reproduce them."
+description: "Mo 68A: measured inference times for every model the image ships, and how to reproduce them."
 sidebar_position: 6
 ---
 
-Measured inference times for three detection models on Mo 68A, via C7x-MMA vs
+Measured inference times for every model the image ships, via C7x-MMA vs
 Cortex-A72.
 
 ## Inference via C7x-MMA runs in milliseconds
@@ -12,19 +12,42 @@ Cortex-A72.
 Each model ran twice: one run via the C7x-MMA, the other via the Cortex-A72
 cores.
 
-| Model | Input size | Via<br />C7x-MMA (ms) | Via<br />Cortex-A72 (ms) | Speed-up |
+| Model | Via<br />C7x-MMA (ms) | Via<br />Cortex-A72 (ms) | Speed-up | Input size |
 |---|---|---|---|---|
-| `od-8200` YOLOX-nano-lite | 416 × 416 | **5.15** | 582 | 113× |
-| `od-8020` SSD-lite MobileNetV2 | 512 × 512 | **8.46** | 2612 | 309× |
-| `od-8220` YOLOX-S-lite | 640 × 640 | **13.36** | 3040 | 228× |
+| `od-8200` | **5.10** | 551 | 108× | 416 × 416 |
+| `od-8020` | **8.21** | 2605 | 317× | 512 × 512 |
+| `od-8220` | **13.18** | 3078 | 233× | 640 × 640 |
+| `od-8420` | **11.65** | 2919 | 250× | 640 × 640 |
+| `kd-7060` | **14.08** | 3602 | 256× | 640 × 640 |
+| `ss-8690` | **9.60** | 1368 | 142× | 384 × 384 |
+| `ss-8610` | **10.94** | 3614 | 330× | 512 × 512 |
+| `ss-7618` | **17.25** | 5127 | 297× | 768 × 432 |
 
 Measurement conditions:
 
 - One Mo 68A with TIDL `11_02_17_00`.
-- Each inference time is the mean of 100 calls.
+- Each inference time is the median of 100 calls.
+- Each model was measured on both backends in one session, each run after three
+  minutes idle.
 - The Cortex-A72 runs use both cores.
 - All-zero input, so the times cover the graph, not detection quality.
-- All three models were fully offloaded to the C7x-MMA.
+- Every model was fully offloaded to the C7x-MMA.
+
+## More detailed inference measurements via C7x-MMA
+
+| Model | Mean | Median | p95 | Min | Max |
+|---|---|---|---|---|---|
+| `od-8200` | 5.11 ms | 5.10 ms | 5.18 ms | 5.06 ms | 5.31 ms |
+| `od-8020` | 8.22 ms | 8.21 ms | 8.29 ms | 8.12 ms | 8.36 ms |
+| `od-8220` | 13.30 ms | 13.18 ms | 13.68 ms | 13.13 ms | 15.96 ms |
+| `od-8420` | 11.83 ms | 11.65 ms | 12.22 ms | 11.58 ms | 18.39 ms |
+| `kd-7060` | 14.15 ms | 14.08 ms | 14.38 ms | 13.98 ms | 17.01 ms |
+| `ss-8690` | 9.61 ms | 9.60 ms | 9.69 ms | 9.55 ms | 9.99 ms |
+| `ss-8610` | 11.14 ms | 10.94 ms | 11.65 ms | 10.86 ms | 15.42 ms |
+| `ss-7618` | 17.48 ms | 17.25 ms | 18.02 ms | 17.11 ms | 25.41 ms |
+
+The mean sits above the median on every model: a few slow calls per hundred pull
+it up.
 
 ## Reproduce these inference times
 
