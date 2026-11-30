@@ -1,6 +1,6 @@
 ---
 title: "Pre-compiled models"
-description: "Mo 68A: the models the image ships under /opt/model_zoo, and how fast each one runs."
+description: "Mo 68A: the models the image ships under /opt/model_zoo, and what each one is for."
 sidebar_position: 2
 ---
 
@@ -17,25 +17,18 @@ sudo python3 benchmark-inference-mo68a.py \
 [Performance & benchmarks](./benchmarks.mdx) covers the script.
 [Inference APIs](./inference-apis.mdx) covers calling a model from your own code.
 
-## Detection, pose and segmentation, in milliseconds
+## What the image ships
 
-| Model | Task | Dataset | Input | C7x-MMA (ms) |
+| Task | Model | Format | Dataset | Input |
 |---|---|---|---|---|
-| `ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416` | Object detection | COCO | 416 × 416 | 5.09 |
-| `ONR-OD-8020-ssd-lite-mobv2-mmdet-coco-512x512` | Object detection | COCO | 512 × 512 | 8.18 |
-| `ONR-OD-8220-yolox-s-lite-mmdet-coco-640x640` | Object detection | COCO | 640 × 640 | 13.20 |
-| `ONR-OD-8420-yolox-s-lite-mmdet-widerface-640x640` | Face detection | WIDER FACE | 640 × 640 | 11.63 |
-| `ONR-KD-7060-human-pose-yolox-s-640x640` | Human pose | COCO | 640 × 640 | 14.04 |
-| `ONR-SS-8690-fpnlite-aspp-regnetx400mf-ade20k32-384x384` | Semantic segmentation | ADE20K 32-class | 384 × 384 | 9.64 |
-| `ONR-SS-8610-deeplabv3lite-mobv2-ade20k32-512x512` | Semantic segmentation | ADE20K 32-class | 512 × 512 | 11.00 |
-| `ONR-SS-7618-deeplabv3lite-mobv2-qat-robokit-768x432` | Semantic segmentation | TI Robokit | 768 × 432 | 16.87 |
-
-Measurement conditions:
-
-- One Mo 68A with TIDL `11_02_17_00`.
-- Each inference time is the median of 100 calls.
-- All-zero input, so the times cover the graph, not detection quality.
-- Every model was fully offloaded to the C7x-MMA.
+| Object<br />detection | ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416 | ONNX | COCO<br />80 classes | 416 × 416 |
+| Object<br />detection | ONR-OD-8020-ssd-lite-mobv2-mmdet-coco-512x512 | ONNX | COCO<br />80 classes | 512 × 512 |
+| Object<br />detection | ONR-OD-8220-yolox-s-lite-mmdet-coco-640x640 | ONNX | COCO<br />80 classes | 640 × 640 |
+| Face<br />detection | ONR-OD-8420-yolox-s-lite-mmdet-widerface-640x640 | ONNX | WIDER FACE<br />1 class | 640 × 640 |
+| Human<br />pose | ONR-KD-7060-human-pose-yolox-s-640x640 | ONNX | COCO<br />1 class | 640 × 640 |
+| Semantic<br />segmentation | ONR-SS-8690-fpnlite-aspp-regnetx400mf-ade20k32-384x384 | ONNX | ADE20K<br />32 classes | 384 × 384 |
+| Semantic<br />segmentation | ONR-SS-8610-deeplabv3lite-mobv2-ade20k32-512x512 | ONNX | ADE20K<br />32 classes | 512 × 512 |
+| Semantic<br />segmentation | ONR-SS-7618-deeplabv3lite-mobv2-qat-robokit-768x432 | ONNX | TI Robokit<br />19 classes | 768 × 432 |
 
 ## What a pre-compiled model holds
 
