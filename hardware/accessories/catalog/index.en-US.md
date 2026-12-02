@@ -1,11 +1,11 @@
 ---
 title: "Accessories"
-description: "Specifications and user guides for Mo accessories."
+description: "Specifications and user guides for accessories."
 sidebar_position: 0
 ---
 
 
-Specifications and user guides for Mo accessories. Each guide is shared by all boards; which accessories work with a given board is listed in that board's **Accessories** section ([Mo 62A](/mo-62a/accessories), [Mo 68A](/mo-68a/accessories)).
+Specifications and user guides for accessories. Which accessories work with a product is listed in that product's **Accessories** section.
 
 - [Accessory overview](/accessories/overview/)
 - [Accessory guides](/accessories/guides/)
