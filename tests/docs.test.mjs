@@ -4,10 +4,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const root = new URL('../docs/', import.meta.url);
-test('documentation contains only Mo boards and their shared resources', async () => {
+test('documentation contains only Mo boards and their shared family resources', async () => {
   const entries = await fs.readdir(root, {withFileTypes: true});
   for (const entry of entries.filter(e => e.isDirectory())) {
-    assert.ok(/^mo-[a-z0-9-]+$/.test(entry.name) || ['_partials', 'accessories', 'security', 'works-with-mo'].includes(entry.name), `Out-of-scope documentation: ${entry.name}`);
+    // The documentation home and the Security section are site-level pages maintained in developer.
+    assert.ok(/^mo-[a-z0-9-]+$/.test(entry.name) || ['_partials', 'accessories'].includes(entry.name), `Out-of-scope documentation: ${entry.name}`);
   }
   for (const board of ['mo-62a', 'mo-68a']) {
     const sections = (await fs.readdir(new URL(`${board}/`, root), {withFileTypes: true})).filter(e => e.isDirectory());
@@ -40,9 +41,8 @@ test('documentation placeholders do not expose planning metadata', async () => {
 
 test('repository security policy points to the website reporting page', async () => {
   const policy = await fs.readFile(new URL('../SECURITY.md', import.meta.url), 'utf8');
-  const page = await fs.readFile(new URL('security/vulnerability-reporting.mdx', root), 'utf8');
   assert.match(policy, /Report a vulnerability/);
   assert.match(policy, /https:\/\/developer\.inhand\.online\/docs\/security\/vulnerability-reporting\//);
-  assert.match(page, /private vulnerability reporting/);
-  assert.doesNotMatch(page, /has not yet been published/);
+  // The reporting page itself is maintained in developer at that route.
+  await assert.rejects(fs.access(new URL('security/vulnerability-reporting.mdx', root)));
 });
