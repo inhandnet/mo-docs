@@ -79,23 +79,30 @@ covers the `--infer` commands.
 
 ## Run AI inference on Mo 68A
 
-The Mo 68A image ships with the TIDL runtime libraries preinstalled. Clone
-`edgeai-tidl-tools` on the board at the tag the image reports in `TIDL_TAG`.
+Three ways to run inference on the board:
 
-Copy the artifacts across from the PC, then run inference with the same engine
-that compiled them:
+- **`benchmark-inference-mo68a.py`** — benchmarks the compiled models the image
+  ships under `/opt/model_zoo`. See
+  [Performance & benchmarks](./benchmarks.mdx).
+- **`basic_example.py`** — TI's example, run with `-r onnxrt` or `-r tflitert`,
+  from `edgeai-tidl-tools` cloned on the board at the tag the image reports in
+  `TIDL_TAG`. See
+  [Run your first NPU demo](../../getting-started/first-npu-demo.mdx).
+- **ONNX / TFLite Runtime APIs** — call them from your own code. See
+  [Inference APIs](./inference-apis.mdx).
+
+A model runs with the engine that compiled it:
 
 | Compiled with | Runs on |
 |---|---|
 | ONNX Runtime | ONNX Runtime |
 | TFLite Runtime | TFLite Runtime |
 
-[Inference APIs](./inference-apis.mdx) covers the calls.
-
 ## Next steps
 
 | Step | Where | Page |
 |---|---|---|
+| See which models the image already ships | Mo 68A | [Pre-compiled models](./model-hub.mdx) |
 | Read `TIDL_TAG`, the `edgeai-tidl-tools` tag your PC must use to compile models | Mo 68A | [Version map](../../resource-download/version-map.mdx) |
 | Install the model compiler at that tag | x86 PC | [Set up the toolchain](./toolchain.mdx) |
 | Compile a model and check it | x86 PC | [Compile your own model](./compile-your-own-model.mdx) |

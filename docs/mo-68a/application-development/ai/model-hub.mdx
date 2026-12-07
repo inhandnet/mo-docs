@@ -1,9 +1,54 @@
 ---
 title: "Pre-compiled models"
-description: "Mo 68A: Models included in the image."
+description: "Mo 68A: the models the image ships under /opt/model_zoo, and what each one is for."
 sidebar_position: 2
 ---
 
-Mo 68A: Models included in the image.
+The image ships models under `/opt/model_zoo`, already compiled for the C7x-MMA
+and ready to run inference.
 
-<ComingSoon />
+Run one from the command line:
+
+```bash
+sudo python3 benchmark-inference-mo68a.py \
+  /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416
+```
+
+[Performance & benchmarks](./benchmarks.mdx) covers the script.
+[Inference APIs](./inference-apis.mdx) covers calling a model from your own code.
+
+## What the image ships
+
+| Task | Model | Format | Dataset | Input |
+|---|---|---|---|---|
+| Object<br />detection | ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416 | ONNX | COCO<br />80 classes | 416 × 416 |
+| Object<br />detection | ONR-OD-8020-ssd-lite-mobv2-mmdet-coco-512x512 | ONNX | COCO<br />80 classes | 512 × 512 |
+| Object<br />detection | ONR-OD-8220-yolox-s-lite-mmdet-coco-640x640 | ONNX | COCO<br />80 classes | 640 × 640 |
+| Face<br />detection | ONR-OD-8420-yolox-s-lite-mmdet-widerface-640x640 | ONNX | WIDER FACE<br />1 class | 640 × 640 |
+| Human<br />pose | ONR-KD-7060-human-pose-yolox-s-640x640 | ONNX | COCO<br />1 class | 640 × 640 |
+| Semantic<br />segmentation | ONR-SS-8690-fpnlite-aspp-regnetx400mf-ade20k32-384x384 | ONNX | ADE20K<br />32 classes | 384 × 384 |
+| Semantic<br />segmentation | ONR-SS-8610-deeplabv3lite-mobv2-ade20k32-512x512 | ONNX | ADE20K<br />32 classes | 512 × 512 |
+| Semantic<br />segmentation | ONR-SS-7618-deeplabv3lite-mobv2-qat-robokit-768x432 | ONNX | TI Robokit<br />19 classes | 768 × 432 |
+
+## What a pre-compiled model holds
+
+Each model is a self-contained directory, and its name is what you pass on the
+command line:
+
+```text
+ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416/
+├── model/        the model and its metadata
+├── artifacts/    the compiled TIDL artifacts
+├── config.yaml   the compile configuration
+├── dataset.yaml  what the output classes mean
+├── param.yaml    pre- and postprocessing, task type
+├── source.json   where the model came from
+└── run.log       the compile log
+```
+
+## Where they come from
+
+[mo-models](https://github.com/inhandnet/mo-models) is the model catalog:
+the models picked from
+[edgeai-modelzoo](https://github.com/TexasInstruments/edgeai-tensorlab/tree/r11.2/edgeai-modelzoo),
+the firmware versions that ship them, and the measurement records.

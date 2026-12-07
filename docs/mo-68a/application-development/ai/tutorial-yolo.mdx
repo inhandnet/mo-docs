@@ -1,9 +1,163 @@
 ---
-title: "YOLO: deployment and quantization"
-description: "Mo 68A: From an ONNX model to an app running on the board."
+title: "YOLO: from detections to business events"
+description: "Mo 68A: run a video clip through an object detection model that ships with the image, and turn its detections into debounced zone-occupancy events."
 sidebar_position: 7
 ---
 
-Mo 68A: From an ONNX model to an app running on the board.
+import zonePreview from '@site/static/img/application-development/ai/mo68a-zone-preview.gif';
+import occupied from '@site/static/img/application-development/ai/mo68a-zone-occupied.jpg';
 
-<ComingSoon />
+Build a small, inspectable business application: detect the COCO `person` class
+in a video clip, test each detection against an occupancy zone you configure, and
+emit a debounced event each time that zone fills or clears, for a dashboard or an
+operator's review queue.
+
+This page starts from an object detection model that is already on the board:
+`ONR-OD-8220-yolox-s-lite-mmdet-coco-640x640`, one of the
+[pre-compiled models](./model-hub.mdx) in the firmware, so its artifacts already
+match the device's TIDL release and ONNX Runtime.
+
+<a href={zonePreview} target="_blank" rel="noopener noreferrer">
+  <img src={zonePreview} alt="Mo 68A output over the warehouse clip: detection boxes, the outlined zone and the per-frame inference time" width="640" height="360" />
+</a>
+
+:::warning[Demonstration only, not a safety system]
+The clip is openly licensed third-party material, not a customer deployment
+and not an endorsement. The outlined zone is illustrative. A detection model
+misses people, so neither a cleared event nor an empty detection list proves an
+area is empty.
+:::
+
+## 1. Clone the example
+
+On the board:
+
+```bash
+cd ~
+git clone --depth 1 https://github.com/inhandnet/mo-examples.git
+cd mo-examples/products/mo68a/ai/zone-demo
+```
+
+The directory holds the application, its zone configuration and a licensed
+611-frame warehouse clip to run it against.
+
+## 2. Configure the occupancy zone
+
+`zone.json` comes set up for the supplied clip, so you can run it unchanged. It
+holds a convex polygon in normalized image coordinates, `[0,0]` at the upper
+left and `[1,1]` at the lower right:
+
+```json
+{
+  "schema_version": 1,
+  "zone_id": "demo_aisle",
+  "polygon": [[0.62, 0.55], [0.74, 0.55], [0.74, 0.83], [0.62, 0.83]],
+  "score_threshold": 0.4,
+  "dwell_seconds": 0.5,
+  "clear_seconds": 0.5
+}
+```
+
+- Someone counts as inside when the bottom-center point of their box falls
+  within the polygon — an approximation in image space, not a position on the
+  floor.
+- A continuous detection inside for `dwell_seconds` emits `zone_occupied`;
+  `clear_seconds` without one emits `zone_cleared`. Both use source-video
+  timestamps.
+- The model discards anything below 0.3 before the application sees it, so a
+  `score_threshold` below that recovers nothing; raising it trades misses for
+  false detections.
+
+## 3. Run it
+
+On the board:
+
+```bash
+sudo python3 run_video.py --video inputs/evaluation.mp4 --output results
+```
+
+`sudo` is required: TIDL inference only runs as root. Processing the 611-frame
+clip takes about 54 seconds. Give each run a new `--output` directory; the
+program will not write into an existing one.
+
+Without `--model` the run uses `ONR-OD-8220-yolox-s-lite-mmdet-coco-640x640`.
+To use another pre-compiled model, give `--model` its `/opt/model_zoo`
+directory — here, the smaller YOLOX-nano-lite:
+
+```bash
+sudo python3 run_video.py --video inputs/evaluation.mp4 --output results-8200 \
+  --model /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416
+```
+
+A smaller model runs faster but detects fewer people, so the events change
+with it. To compile a model of your own, see
+[Compile your own model](./compile-your-own-model.mdx).
+
+## 4. What the run produces
+
+With `--output results`, the run wrote the records, the annotated video and the
+event frames to `~/mo-examples/products/mo68a/ai/zone-demo/results/` on the
+board:
+
+| Output | What it is for |
+|---|---|
+| `events.jsonl` | One JSON object per occupied or cleared transition, for another system to consume |
+| `events.csv` | The same transitions as a table |
+| `frames.jsonl` | One line per frame: its source timestamp, every detection and whether it was inside the zone, the zone state, and that frame's inference time |
+| `summary.json` | The run record: whether it completed, what ran on which input, and the settings, timings and events |
+| `annotated.avi` | MJPEG video of each processed frame, with the detections, the zone and the status overlay drawn in |
+| `first-frame.jpg` | The first processed frame, annotated |
+| `event-NNNN.jpg` | One per event: the annotated frame it was emitted on |
+
+On the board, read the events the run emitted:
+
+```bash
+cat results/events.jsonl
+```
+
+For the supplied clip and model it prints two events:
+
+```json
+{"event": "zone_occupied", "detected_since_s": 6.8, "zone_id": "demo_aisle", "source_time_s": 7.3, "people_inside": 1}
+{"event": "zone_cleared", "detected_since_s": 6.8, "occupancy_duration_s": 2.333333333333333, "zone_id": "demo_aisle", "source_time_s": 9.633333333333333, "people_inside": 0}
+```
+
+The application counts how many detections fall inside the zone; it does not
+follow anyone between frames. So one interval can cover different people, and
+`occupancy_duration_s` measures the zone, not a person: it runs from
+`detected_since_s` to the moment the zone went empty, and excludes the
+`clear_seconds` wait that follows.
+
+## 5. Retrieve and inspect the results
+
+The results stay on the board. On your PC, copy them over:
+
+```bash
+scp -r <user>@<board-ip>:~/mo-examples/products/mo68a/ai/zone-demo/results .
+```
+
+`annotated.avi` is MJPEG: open it in a desktop player. The recording below is
+the same output, transcoded to H.264 in MP4 for the browser.
+
+<video controls playsInline preload="none" poster={occupied} width="1280" height="720" aria-label="Mo 68A zone-occupancy output, played at source-video speed">
+  <MediaSource src="/img/application-development/ai/mo68a-zone-result.mp4" type="video/mp4" />
+  <AssetLink href="/img/application-development/ai/mo68a-zone-result.mp4">Download the result video</AssetLink>.
+</video>
+
+Playback runs at the source 30 fps because it keeps the original timeline. The
+board processed the clip at 11.3 fps.
+
+Boxes in the video do not by themselves say the application is right. When an
+event looks wrong, `frames.jsonl` separates the two causes: it records, for
+every frame, what the model detected and whether each box fell inside the zone.
+
+## Sources and licenses
+
+The clip is
+[Loading docks 1](https://commons.wikimedia.org/wiki/File:Amazon_warehouse_BHX4_loading_docks_1.webm)
+revision 929950166, by domdomegg under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was cropped to
+1280 × 720, converted to constant 30 fps and stripped of audio. The result media
+adds detections, the illustrative zone, timestamps and the attribution strip.
+Keep that attribution when sharing. Copyright permission does not grant
+trademark, privacy or publicity rights.

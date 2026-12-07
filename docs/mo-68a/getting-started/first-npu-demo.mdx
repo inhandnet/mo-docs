@@ -47,12 +47,13 @@ tar -czf - data/ model-artifacts/ \
 
 ## 4. Run the example models
 
-On Mo 68A, run inference with each runtime:
+On Mo 68A, run inference with each runtime. Inference on the C7x-MMA needs
+root:
 
 ```bash
 cd /opt/edgeai-tidl-tools/runtimes/examples/python/basic_example
-python3 basic_example.py --config ./config.yaml -r onnxrt   --infer
-python3 basic_example.py --config ./config.yaml -r tflitert --infer
+sudo python3 basic_example.py --config ./config.yaml -r onnxrt   --infer
+sudo python3 basic_example.py --config ./config.yaml -r tflitert --infer
 ```
 
 Outputs will be saved in
