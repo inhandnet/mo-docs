@@ -50,7 +50,6 @@ cd mo68a-armbian
 
 cd build
 ./compile.sh mo68a
-./rename-image.sh
 ```
 
 ## Output
@@ -59,9 +58,11 @@ Three files land in `build/output/images/`:
 
 | File | Contents |
 |---|---|
-| `mo68a-<release>-xfce-V<x.y.z>.img.xz` | The compressed image |
-| `mo68a-<release>-xfce-V<x.y.z>.img.xz.sha` | Its SHA256 checksum |
-| `mo68a-<release>-xfce-V<x.y.z>.img.txt` | Build manifest: vendor, revision, board, kernel version, build date and source revisions |
+| `Armbian-Mo68A_<x.y.z>_Mo68a_<release>_vendor_<kernel>_xfce_desktop.img.xz` | The compressed image |
+| `Armbian-Mo68A_<x.y.z>_Mo68a_<release>_vendor_<kernel>_xfce_desktop.img.xz.sha` | Its SHA256 checksum |
+| `Armbian-Mo68A_<x.y.z>_Mo68a_<release>_vendor_<kernel>_xfce_desktop.img.txt` | Build manifest: vendor, revision, board, kernel version, build date and source revisions |
 
 [Install the OS](../getting-started/install-os.mdx) covers writing the image to a
-card.
+card. Armbian Imager also offers its
+[Autoconfig profile](../getting-started/install-os.mdx#2-write-the-image-with-armbian-imager)
+for this image.
