@@ -43,13 +43,30 @@ rather than writing `/dev/video2` into a script.
 Set the sensor and the CSI bridge to the same format, 1920×1080 8-bit Bayer:
 
 ```bash
-media-ctl -d /dev/media0 -V '"imx219 3-0010":0 [fmt:SRGGB8_1X8/1920x1080]'
+media-ctl -d /dev/media0 -V '"imx219 4-0010":0 [fmt:SRGGB8_1X8/1920x1080]'
 media-ctl -d /dev/media0 -V '"cdns_csi2rx.4514000.csi-bridge":0 [fmt:SRGGB8_1X8/1920x1080]'
 media-ctl -d /dev/media0 -V '"cdns_csi2rx.4514000.csi-bridge":1 [fmt:SRGGB8_1X8/1920x1080]'
 media-ctl -d /dev/media0 -V '"4510000.ticsi2rx":0 [fmt:SRGGB8_1X8/1920x1080]'
 ```
 
-Exposure and gain are sensor controls:
+:::note
+`4-0010` is the sensor's I²C bus and address. Read the current entity name, and
+the subdevice node that goes with it, from:
+
+```bash
+media-ctl -d /dev/media0 -p
+```
+
+Both are in the `imx219` entity:
+
+```text
+- entity 17: imx219 4-0010 (1 pad, 1 link, 0 routes)
+             type V4L2 subdev subtype Sensor flags 0
+             device node name /dev/v4l-subdev2
+```
+:::
+
+Exposure and gain are sensor controls, on the `imx219` subdevice:
 
 ```bash
 v4l2-ctl -d /dev/v4l-subdev2 --set-ctrl=analogue_gain=200
