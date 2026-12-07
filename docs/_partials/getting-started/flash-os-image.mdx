@@ -102,9 +102,30 @@ The steps below use Armbian Imager. Other image writers, such as [balenaEtcher](
    <div className="mo-tool-screenshot">
      <picture>
        <source media="(prefers-reduced-motion: reduce)" srcSet={mo68aSdCardStill} />
-       <img src={mo68aSdCardAnimation} alt="Armbian Imager: select the microSD card and review Confirm Selection" />
+       <img src={mo68aSdCardAnimation} alt="Armbian Imager: select the microSD card, review Confirm Selection and pick an Autoconfig profile" />
      </picture>
    </div>
+
+   The summary ends with an **Autoconfig profile** row. The menu holds two values,
+   **None** or one of your own first-boot profiles, plus **New profile** to create
+   a new profile:
+
+   - **None** — you answer the whole first-login setup on the board.
+   - **A profile** — Imager writes its answers onto the card, and the first-login
+     setup only asks for what the profile leaves out. One that answers the root
+     password, the whole user account, the locale and the timezone skips the
+     first-login setup completely: the board comes straight up on the desktop.
+   - **New profile** — a guided setup covering:
+
+     - Root password
+     - User account — name, full name, password, login shell
+     - Locale and timezone
+     - Network — Ethernet or Wi-Fi, DHCP or a fixed address
+     - SSH keys — from a GitHub or GitLab account, or a link
+
+     Imager keeps the profile for the next card.
+
+   [First boot](/docs/mo-68a/getting-started/first-boot) covers both cases.
 
    </Only>
 
