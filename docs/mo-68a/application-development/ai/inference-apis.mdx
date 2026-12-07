@@ -9,11 +9,11 @@ models. By using these APIs, your application offloads inference to the
 C7x-MMA for accelerated execution, while its inference code stays on the
 standard runtime API.
 
-The TIDL packages are installed for Python 3.12, not the `/usr/bin/python3`
-Debian ships. Inference on the C7x-MMA also needs root:
+The TIDL packages are installed for Python 3.12, which `python3` resolves to on
+Mo 68A. Inference on the C7x-MMA also needs root:
 
 ```bash
-sudo /usr/bin/python3.12 infer_onnx.py
+sudo python3 infer_onnx.py
 ```
 
 Without `sudo` the session fails on creation, with the same message a version
