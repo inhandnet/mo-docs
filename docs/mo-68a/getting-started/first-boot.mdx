@@ -4,8 +4,9 @@ description: "Mo 68A: Set up your account, network and SSH."
 sidebar_position: 3
 ---
 
-With the image written, connect the board, power it on and work through the
-setup it runs on the first login.
+With the image written, connect the board, power it on and finish the setup —
+either from the Armbian Imager first-boot profile you wrote with the card, or by hand on the
+first login.
 
 ## 1. Connect the board
 
@@ -34,9 +35,16 @@ locale based on your location.
 Plug the adapter into J5, then into mains. The LED (D1) turns red immediately and
 goes solid green once the system is ready.
 
-## 3. Run the first-login setup
+## 3. Finish the setup
 
-Log in as `root` with password `1234`.
+If you wrote the card with an Armbian Imager first-boot profile, the board
+applies it now and asks only for what the profile left unset. A profile that
+carries the root password, the user account, the locale and the timezone asks
+nothing: a desktop image lands on the Xfce desktop, a headless one at the login
+prompt. Log in with the account from the profile and continue at
+[Connect over SSH](#4-connect-over-ssh).
+
+Without a profile, log in as `root` with password `1234`.
 
 :::warning
 `1234` is the published Armbian default and is the same on every unflashed
@@ -72,8 +80,8 @@ Then from your computer:
 ssh <username>@<board-ip>
 ```
 
-Use the account you created during the setup; `<board-ip>` is the address from
-the previous step.
+Use the account from the setup or from the first-boot profile; `<board-ip>` is the
+address from the previous step.
 
 ## 5. Check the system
 
