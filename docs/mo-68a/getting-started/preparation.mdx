@@ -99,12 +99,9 @@ breakout board.
 | NVMe SSD | M.2, PCIe Gen3 x1 | Storage beyond the microSD card |
 | Wi-Fi 6E card | M.2 2230 A+E key, such as Intel AX210, plus two antennas | Wireless networking over PCIe |
 
-:::note
-PCIe is off by default; a device appears only once its boot overlay is enabled.
-Both ends of the J10 FPC cable are direction-sensitive — fitted the wrong way
-round, the device is not detected, link training fails, or the device is damaged.
-The 6 GHz band needs antennas rated for it and a 6 GHz access point.
-:::
+PCIe is off by default, and turning it on means giving up Mini DisplayPort or
+USB 3.0. [SerDes](../system-configuration/serdes.mdx) covers the three
+combinations and how to switch between them.
 
 [Accessories](/docs/mo-68a/accessories) lists the part InHand tested for each item
 here and above.

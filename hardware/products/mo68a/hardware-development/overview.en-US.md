@@ -67,7 +67,7 @@ The currently listed **Mo68A-4G-DC** and **Mo68A-8G-DC** variants configure **MI
 
 The AM68A includes one C7x/MMA inference path plus a second C7x DSP. In the [power and thermal measurements](../power-and-thermal/), two camera inference streams shared the first path. A separate convolution workload exercised the second DSP. These observations do not establish maximum AI throughput.
 
-The security entries are published product capabilities. Customer-key provisioning and enforcement of authenticated boot have not been validated for this documentation. The public Debian V1.0.0 image is linked on [Software](/software#mo-68a-images); the power-test installation separately reported 1.0.2.
+The security entries are published product capabilities. Customer-key provisioning and enforcement of authenticated boot have not been validated for this documentation. The public Debian image is linked on [Software](/software#mo-68a-images); the power-test installation separately reported 1.0.2.
 
 | Area | Evidence available | Boundary |
 |---|---|---|

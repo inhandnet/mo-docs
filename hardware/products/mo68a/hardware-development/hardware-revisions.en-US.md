@@ -6,7 +6,7 @@ sidebar_position: 6
 
 ## Board identification {#match-a-physical-board}
 
-Record the purchased SKU, PCB/assembly silkscreen and supplied image version. `Mo68A-4G-DC` and `Mo68A-8G-DC` encode memory and MIPI configuration; `DC` means DSI on MIPI0 and CSI on MIPI1. A firmware version such as V1.0.0 or the test installation's 1.0.2 does not identify the PCB revision.
+Record the purchased SKU, PCB/assembly silkscreen and supplied image version. `Mo68A-4G-DC` and `Mo68A-8G-DC` encode memory and MIPI configuration; `DC` means DSI on MIPI0 and CSI on MIPI1. A firmware version such as V1.1.0 or the test installation's 1.0.2 does not identify the PCB revision.
 
 The current mechanical DXF, PDF and STEP package are supplied for V1.1. Confirm the physical board revision and required manufacturing tolerances before enclosure tooling. See [Mechanical](../mechanical/) and [all hardware files](/docs/mo-68a/resource-download/).
 
