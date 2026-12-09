@@ -41,7 +41,7 @@ Run this on the PC, where the models were compiled:
 ```bash
 cd ~/edgeai-tidl-tools/runtimes/examples
 tar -czf - data/ model-artifacts/ \
-  | ssh <user>@<board-ip> \
+  | ssh <username>@<board-ip> \
       "cd ~/edgeai-tidl-tools/runtimes/examples && tar -xzf -"
 ```
 
