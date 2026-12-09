@@ -7,14 +7,19 @@ sidebar_position: 2
 The image ships models under `/opt/model_zoo`, already compiled for the C7x-MMA
 and ready to run inference.
 
-Run one from the command line:
+The benchmark script comes from
+[mo-models](https://github.com/inhandnet/mo-models). Clone it and give it a
+model directory:
 
 ```bash
+git clone --depth 1 https://github.com/inhandnet/mo-models.git
+cd mo-models/products/mo68a/benchmarks
 sudo python3 benchmark-inference-mo68a.py \
   /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416
 ```
 
-[Performance & benchmarks](./benchmarks.mdx) covers the script.
+[Performance & benchmarks](./benchmarks.mdx) covers the script and the measured
+times.
 [Inference APIs](./inference-apis.mdx) covers calling a model from your own code.
 
 ## What the image ships

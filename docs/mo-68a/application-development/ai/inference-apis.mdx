@@ -13,6 +13,7 @@ The TIDL packages are installed for Python 3.12, which `python3` resolves to on
 Mo 68A. Inference on the C7x-MMA also needs root:
 
 ```bash
+cd ~/edgeai-tidl-tools/runtimes/examples
 sudo python3 infer_onnx.py
 ```
 
@@ -30,7 +31,9 @@ Each runtime takes TIDL a different way: ONNX Runtime through an execution
 provider, TFLite Runtime through a delegate. Both read the artifacts you
 transferred from the PC, at the destination
 [Run your first NPU demo](../../getting-started/first-npu-demo.mdx) unpacks
-them to.
+them to. Save both scripts in that directory,
+`~/edgeai-tidl-tools/runtimes/examples`, and run them from there — the paths
+below are relative to it.
 
 TI's repository also provides runtime wrapper APIs — `ONNXRT`, `TFLiteRT`,
 `TIDLRT` and `TVMRT` — one common set of calls across all four runtimes,
@@ -46,9 +49,8 @@ runs any node TIDL did not take:
 import numpy as np
 import onnxruntime as ort
 
-examples = "/opt/edgeai-tidl-tools/runtimes/examples"
-model_path = f"{examples}/data/models/resnet18_opset9.onnx"
-artifacts_dir = f"{examples}/model-artifacts/cl-ort-resnet18-v1/artifacts"
+model_path = "data/models/resnet18_opset9.onnx"
+artifacts_dir = "model-artifacts/cl-ort-resnet18-v1/artifacts"
 
 session = ort.InferenceSession(
     model_path,
@@ -75,9 +77,8 @@ It takes the same `artifacts_folder`:
 import numpy as np
 import tflite_runtime.interpreter as tflite
 
-examples = "/opt/edgeai-tidl-tools/runtimes/examples"
-model_path = f"{examples}/data/models/mobilenet_v1_1.0_224.tflite"
-artifacts_dir = f"{examples}/model-artifacts/cl-tfl-mobilenet_v1_1.0_224/artifacts"
+model_path = "data/models/mobilenet_v1_1.0_224.tflite"
+artifacts_dir = "model-artifacts/cl-tfl-mobilenet_v1_1.0_224/artifacts"
 
 interpreter = tflite.Interpreter(
     model_path=model_path,
