@@ -22,7 +22,7 @@ repository. Read `TIDL_TAG` off Mo 68A and check out that tag:
 ```bash
 cat /etc/inhand-release
 
-cd /opt
+cd ~
 git clone https://github.com/TexasInstruments/edgeai-tidl-tools.git
 cd edgeai-tidl-tools
 git checkout <TIDL_TAG>
@@ -42,7 +42,7 @@ Run this on the PC, where the models were compiled:
 cd ~/edgeai-tidl-tools/runtimes/examples
 tar -czf - data/ model-artifacts/ \
   | ssh <user>@<board-ip> \
-      "cd /opt/edgeai-tidl-tools/runtimes/examples && tar -xzf -"
+      "cd ~/edgeai-tidl-tools/runtimes/examples && tar -xzf -"
 ```
 
 ## 4. Run the example models
@@ -51,13 +51,13 @@ On Mo 68A, run inference with each runtime. Inference on the C7x-MMA needs
 root:
 
 ```bash
-cd /opt/edgeai-tidl-tools/runtimes/examples/python/basic_example
+cd ~/edgeai-tidl-tools/runtimes/examples/python/basic_example
 sudo python3 basic_example.py --config ./config.yaml -r onnxrt   --infer
 sudo python3 basic_example.py --config ./config.yaml -r tflitert --infer
 ```
 
 Outputs will be saved in
-`./runtimes/examples/python/basic_example/outputs/{model_name}/offload/frame_{frame_num}/`.
+`~/edgeai-tidl-tools/runtimes/examples/python/basic_example/outputs/{model_name}/offload/frame_{frame_num}/`.
 
 ## 5. Check how much was offloaded
 
