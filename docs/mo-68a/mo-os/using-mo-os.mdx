@@ -23,10 +23,10 @@ including the bootloader and Armbian releases.
 ## Check the system
 
 ```bash
-lsblk                                      # root partition on /dev/mmcblk1p2
+lsblk                                      # partitions
 df -h                                      # free space
 free -h                                    # memory
-ip addr show eth0                          # address
+ip addr show                               # network interfaces and addresses
 timedatectl status                         # time and timezone
 cat /sys/class/thermal/thermal_zone0/temp  # SoC temperature, in milli-Celsius
 ```
