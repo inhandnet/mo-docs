@@ -20,9 +20,9 @@ of them depends on the others.
 | Run containers | [Containers](../application-deployment/containers.mdx) |
 | Build the image yourself | [Build from source](../low-level-development/build-from-source.mdx) |
 
-Two things are worth knowing before you go far in any direction. The board
-**requires active cooling.** Its fan is driven by temperature automatically, but
-there is no frequency scaling to fall back on — an overloaded board does not
-slow down to protect itself, it shuts down at 125 °C. And the `TIDL_TAG` on your
-board is the `edgeai-tidl-tools` tag you compile with; see
-[Version map](../resource-download/version-map.mdx).
+Two things are worth knowing before you go far in any direction:
+
+- The board **requires active cooling** — see
+  [Preparation](./preparation.mdx#required-items) for the fan it takes.
+- The `TIDL_TAG` on your board is the `edgeai-tidl-tools` tag you compile with —
+  see [Version map](../resource-download/version-map.mdx).
