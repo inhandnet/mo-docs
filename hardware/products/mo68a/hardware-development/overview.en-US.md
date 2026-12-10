@@ -45,7 +45,7 @@ The Mo 68A is built on the **TI AM68A** vision processor: two Arm Cortex-A72 cor
 |---|---|
 | Power input | USB Type-C, 5 V / 5 A |
 | Power consumption | 25 W maximum rating (not measured workload power) |
-| Cooling | Active fan (optional); 4-pin fan connector |
+| Cooling | Active cooling required; 4-pin fan connector |
 | Dimensions / weight | 85 × 56 mm, 53 g |
 | Operating temperature | 0 – 50 °C |
 | Storage temperature | -20 – 70 °C |
