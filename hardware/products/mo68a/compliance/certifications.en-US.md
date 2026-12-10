@@ -8,4 +8,4 @@ The following certification work is in progress for Mo 68A. An in-progress item 
 
 <!-- certification-status:mo-68a -->
 
-See the [series certification overview](/hardware#certifications) for both boards. Contact [InHand](/contact/) for certification documents required by your product or destination market.
+See the [series certification overview](/hardware#certifications) for both boards. Contact [InHand](/contact/) for certification documents your product or target market requires.
