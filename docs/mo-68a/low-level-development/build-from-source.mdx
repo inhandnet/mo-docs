@@ -4,8 +4,10 @@ description: "Mo 68A: Build the firmware image from the public Armbian build rep
 sidebar_position: 1
 ---
 
-Everything needed to build the Mo 68A firmware image — board configuration,
-kernel and U-Boot sources, TI SDK components and image customisation — is in
+The Mo 68A firmware image is built with the [Armbian](https://armbian.com/) build
+framework. Everything needed to build it — board configuration, image
+customisation, TI SDK components and the source metadata for Armbian, the kernel
+and U-Boot — is in
 [https://github.com/inhandnet/mo68a-armbian](https://github.com/inhandnet/mo68a-armbian).
 
 ## Build host
@@ -19,17 +21,15 @@ kernel and U-Boot sources, TI SDK components and image customisation — is in
 
 ## Choose the distribution
 
-The image is Armbian on a Debian or Ubuntu base. `RELEASE` in
-`userpatches/config-mo68a.conf` selects which, and the release name carries
-through to the output filename.
+Armbian is Debian or Ubuntu for single board computers. The Mo 68A build
+supports two releases:
 
-| `RELEASE` | Base |
+| `RELEASE` | Distribution |
 |---|---|
 | `trixie` | Debian 13 |
 | `noble` | Ubuntu 24.04 LTS |
 
-These are the two releases Armbian marks as supported. The configuration ships
-as:
+The board configuration ships as:
 
 ```ini title="userpatches/config-mo68a.conf"
 RELEASE=trixie
