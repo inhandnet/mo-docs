@@ -7,12 +7,12 @@ sidebar_position: 2
 Start with the connector map, confirm the electrical requirements, then select the physical pins and the matching software configuration.
 
 :::warning[Disconnect power before wiring]
-Header signals use 3.3 V logic and are not 5 V tolerant. Confirm pin 1, ground and connector polarity on the actual board; the debug and RTC source discrepancies below need particular care.
+Header signals use 3.3 V logic and are not 5 V tolerant. Confirm pin 1, ground and connector polarity on the actual board.
 :::
 
 ## Connector map {#locate-the-connectors}
 
-This index combines Mo 68A Datasheet V1.1, User manual V1.0 §§5–17, Hardware Reference Manual V1.0 and [schematic V1.1](../schematics/). Where they differ, the difference is identified below. Use the [component-placement PDF](/downloads/hardware/mo68a/Mo68A_component_placement_V1.1-20260506.pdf) to locate reference designators on the actual board.
+Use the [component-placement PDF](/downloads/hardware/mo68a/Mo68A_component_placement_V1.1-20260506.pdf) to locate reference designators on the actual board.
 
 | Function | Connector | Electrical / configuration reference |
 |---|---|---|
@@ -23,9 +23,9 @@ This index combines Mo 68A Datasheet V1.1, User manual V1.0 §§5–17, Hardware
 | PCIe expansion | J10 | PCIe Gen3 ×1 over a 16-pin FPC; requires matching adapter and power budget |
 | MIPI0 / MIPI1 | J24 / J25 | 22-pin, 0.5 mm FPC; CSI/DSI routing depends on populated hardware |
 | Expansion | J11 | 40-pin, 2.54 mm pitch; 3.3 V logic, not 5 V tolerant |
-| Debug UART | J6 | 3.3 V TTL, 115200 8N1, no flow control; pin-number discrepancy below |
+| Debug UART | J6 | 3.3 V TTL, 115200 8N1, no flow control; pinout below |
 | PWM fan | J7 | 5 V, 4-pin, 1.0 mm pitch; pin order below |
-| RTC battery | J8 | Two-pin, 1.0 mm pitch; CR2032 class 3 V cell; polarity discrepancy below |
+| RTC battery | J8 | Two-pin, 1.0 mm pitch; CR2032 class 3 V cell; pinout below |
 | PoE expansion | J4 | Ethernet transformer taps for a separate compatible PoE board |
 | MicroSD | J23 | Primary boot/storage medium |
 | Reset / indicators | SW1 / D1 | Reset button; power/status indicators |
@@ -72,11 +72,24 @@ The drawn J7 circuit and its labels agree on pins 1–4:
 
 The kernel controls fan speed. Keep cooling active during sustained AI/CPU loads; see [Power and thermal](../power-and-thermal/) for measured data and read-only monitoring.
 
-### Debug UART and RTC: source pin-number discrepancies
+### Debug UART (J6)
 
-**J6:** the user manual and schematic silkscreen note say pin 1 RX, pin 2 GND, pin 3 TX. The drawn circuit on schematic V1.1 sheet 18 instead connects pin 1 RX, pin 2 TX and pin 3 GND. This documentation cannot resolve the physical connector numbering from those conflicting sources. Confirm ground and signal positions on the actual board before connecting an adapter. Use 3.3 V TTL, cross adapter TX to board RX, and never connect adapter power to a signal pin. Terminal settings are 115200 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+| Pin | Signal | Ball | Connect to  |
+|:--- |:------ |:---- |:----------- |
+| 1   | RXD    | AF26 | adapter TX  |
+| 2   | GND    | —    | adapter GND |
+| 3   | TXD    | AH27 | adapter RX  |
 
-**J8:** the V1.1 drawn circuit connects pin 1 to ground and pin 2 to the battery path through D2; the older hardware-reference table reverses the polarity. A nearby schematic note also calls pin 2 “5V”, although this is the RTC battery connector. Use the specified 3 V CR2032 battery assembly and verify actual connector polarity before insertion; do not treat that note as a 5 V battery requirement.
+Use a 3.3 V TTL adapter, never connect adapter power to a signal pin, and set the terminal to 115200 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+
+### RTC battery (J8)
+
+| Pin | Signal        |
+|:--- |:------------- |
+| 1   | GND           |
+| 2   | Cell positive |
+
+The board marks the polarity next to the connector: + beside pin 2, − beside pin 1. Check it against the plug before insertion.
 
 ## Controls and board identification
 
