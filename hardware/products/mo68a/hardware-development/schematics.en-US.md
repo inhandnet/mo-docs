@@ -55,6 +55,4 @@ Confirm each downloaded file reports `OK`. On Windows, use `Get-FileHash -Algori
 
 ## Source and revision notes
 
-**Source discrepancies:** sheet 18 has conflicting pin numbering between the drawn J6 debug circuit and its silkscreen note, and between the J8 battery circuit and the older hardware-reference table. Do not wire either connector from a text note alone; confirm the actual PCB pin numbering, ground and polarity. The interface page records the specific differences.
-
 The schematic and placement PDF are the supplied source files. Mechanical downloads are on [Mechanical](../mechanical/); the full file list is in [Resource download](/docs/mo-68a/resource-download/).
