@@ -12,7 +12,9 @@ Header signals use 3.3 V logic and are not 5 V tolerant. Confirm pin 1, ground a
 
 ## Connector map {#locate-the-connectors}
 
-Use the [component-placement PDF](/downloads/hardware/mo68a/Mo68A_component_placement_V1.1-20260506.pdf) to locate reference designators on the actual board.
+[![Mo 68A V1.1 board from above, every connector labelled with its reference designator, and pin 1 ringed in red on J4, J6, J7, J8, J10, J11, J24 and J25](/img/hardware-development/mo68a-connectors-v11.webp)](/img/hardware-development/mo68a-connectors-v11.webp)
+
+Every connector on the V1.1 board, with pin 1 ringed in red — on J4, J6, J7 and J8, every pin is numbered, so the pinouts below can be read straight off the physical connector. Open the image for full resolution. For exact reference-designator positions, use the [component-placement PDF](/downloads/hardware/mo68a/Mo68A_component_placement_V1.1-20260506.pdf).
 
 | Function | Connector | Electrical / configuration reference |
 |---|---|---|

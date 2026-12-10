@@ -295,6 +295,10 @@
       "target": "img/hardware-development/mo68a-power-temperature-20261028.svg"
     },
     {
+      "source": "hardware/products/mo68a/images/mo68a-connectors-v11.webp",
+      "target": "img/hardware-development/mo68a-connectors-v11.webp"
+    },
+    {
       "source": "hardware/products/mo68a/files/Mo68A_mechanical_drawing_V1.1-20261029.pdf",
       "target": "downloads/hardware/mo68a/Mo68A_mechanical_drawing_V1.1-20261029.pdf"
     }
