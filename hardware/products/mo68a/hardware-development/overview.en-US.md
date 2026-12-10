@@ -80,7 +80,7 @@ The security entries are published product capabilities. Customer-key provisioni
 
 ## Integration references
 
-- [Hardware interfaces](../hardware-interfaces/): connector assignments, MIPI routing and source discrepancies.
+- [Hardware interfaces](../hardware-interfaces/): connector assignments, MIPI routing and connector pinouts.
 - [Power & thermal](../power-and-thermal/): supply ratings, measured workloads and live sensor readings.
 - [Mechanical](../mechanical/): dimensions, STEP model and enclosure integration.
 - [Schematics](../schematics/) and [Hardware revisions](../hardware-revisions/): design files and board identification.
