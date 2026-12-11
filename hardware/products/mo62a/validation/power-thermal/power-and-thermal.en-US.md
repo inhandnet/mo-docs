@@ -1,6 +1,6 @@
 ---
 title: "Power & thermal"
-description: "Mo62A supply ratings, measured workload power and temperature, cooling connections and read-only sensor checks."
+description: "Mo62A supply ratings, measured workload and low-power state power, temperature, cooling connections and read-only sensor checks."
 sidebar_position: 3
 ---
 
@@ -115,6 +115,24 @@ Runs were limited to approximately 300 seconds, with an 80 °C sensor cutoff and
 At the end of P5, the AI application and CPU workers exited, the login screen returned, cameras were released, and the board returned to idle without a reboot or remote-processor reset. Temporary camera formats and controls were restored; the CSI driver retained a color-space-request flag. The persistent CSI configuration was unchanged.
 
 For a product-level maximum-power or thermal claim, also specify the final enclosure, cooling, ambient temperature, supply/cable, peripheral budget, board variant and repeatable scene; run to thermal equilibrium and measure startup/transient peaks with suitable instrumentation. The 4.28–8.07 W observations here do not cover all interface combinations or replace the published supply requirements.
+
+## Low-power states {#low-power-states}
+
+On December 10, 2026, the supply power of one Mo62A was read idle and in both sleep states on V1.1.3 release candidate images, with the MCU R5F running the MCU console firmware, the V1.1.3 default. According to the operator the connections were the same as for the workload measurements above; the kernel did not detect the CSI camera during these readings. Each sleep was started with `rtcwake` and ended by the external RTC alarm, and the meter was read while the board slept. The values are meter display readings; power is calculated as voltage × current.
+
+| State | Voltage (V) | Current (A) | Power (W, V × I) |
+|---|---|---|---|
+| Idle, no workload | 5.1 | 0.7 | about 3.6 |
+| Suspend-to-idle (`rtcwake -m freeze`) | 5.115 | 0.349 | 1.785 |
+| Deep Sleep (`rtcwake -m mem`) | 5.126 | 0.055 | 0.282 |
+
+The idle value is one reading; the two sleep states were read three times each, with identical results.
+
+- The idle reading has two significant figures (current read to 0.1 A). It is lower than P0 above (4.28 W on V1.1.0 with the performance governor); the two were taken with different images and settings and are not a like-for-like comparison.
+- In Deep Sleep the memory stays in self-refresh; the reading covers everything on the board that stays powered and is not broken down further.
+- Power while entering or leaving sleep, and the average over a complete sleep and wake cycle, were not measured.
+
+How to put the board to sleep and what changes after wake-up: [Sleep, wake-up & watchdog](/docs/mo-62a/system-configuration/sleep-and-wake/).
 
 ## Cooling and the fan connector
 

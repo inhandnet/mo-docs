@@ -10,15 +10,15 @@ AM62A combines Linux application cores with three remote processors. Linux manag
 
 ## Which core can you use
 
-| Core | Linux node | State on V1.1.0 | Role | Available for your firmware |
+| Core | Linux node | State | Role | Available for your firmware |
 |---|---|---|---|---|
-| MCU R5F (`mcu-r5fss0-0`) | `79000000.r5f` | `running` | Runs the TI IPC echo example (`am62a-mcu-r5f0_0-fw`) | Yes; this section uses it |
+| MCU R5F (`mcu-r5fss0-0`) | `79000000.r5f` | `running` | From image V1.1.3: the [MCU console](./mcu-console.mdx); V1.1.2 and earlier: the TI IPC echo example | Yes; this section uses it |
 | Wakeup R5F (`r5fss0-0`, DM R5) | `78000000.r5f` | `attached` | Device Manager firmware: resource and power management for the whole SoC | No |
 | C7x DSP (`c75ss0-0`) | `7e000000.dsp` | `running` | AI and vision firmware (`am62a-c71_0-fw`) | No; replacing it stops the [AI runtime](../application-development/ai/overview.mdx) |
 
 The wakeup R5F reports `attached` and firmware `unknown` because the boot loader started it before Linux. TI states that the DM R5 must be started by the boot loader and cannot be loaded from Linux or CCS. Do not stop it.
 
-The MCU R5F firmware shipped in the image is the TI example `ipc_rpmsg_echo_linux`: its log reports `REL.MCUSDK.K3.11.01.00.03+`, and it announces the same two endpoints as the SDK source. That makes it the natural starting point for your own firmware.
+Images up to V1.1.2 boot the TI example `ipc_rpmsg_echo_linux` on the MCU R5F: its log reports `REL.MCUSDK.K3.11.01.00.03+`, and it announces the same two endpoints as the SDK source. That makes it the natural starting point for your own firmware. From image V1.1.3, `/lib/firmware/am62a-mcu-r5f0_0-fw` links to `mo62a-mcu-console.out`, the [MCU console](./mcu-console.mdx) built from the same example with IPC to the DM R5F and C7x turned off; it can be restarted any number of times, which [suspend-to-idle](../system-configuration/sleep-and-wake.mdx) needs. The TI example stays in `/opt/ti/firmware/am62a-mcu-r5f0_0-fw`.
 
 On the test board no process had a `/dev/rpmsg*` device open and no system service referred to RPMsg. With the [MCU console](./mcu-console.mdx) firmware loaded instead, the C7x [AI benchmark](../application-development/ai/benchmarks.mdx) still offloaded all 329 nodes. The process `vx_app_arm_remote_log.out` from the AI stack reads remote-core log memory through `/dev/mem`; it is not an RPMsg user.
 
