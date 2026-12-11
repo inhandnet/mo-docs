@@ -1,11 +1,11 @@
-## 3. Pre-configure the board (Optional)
+## 3. Pre-configure the board
 
 <section className="mo-preconfigure">
 
-You can set your login details and network settings before the first boot. This is especially useful if you plan to use the board without a monitor or keyboard. If you do not need to pre-configure the board, continue to <Link to="/docs/mo-62a/getting-started/first-boot">First boot</Link>.
+From V1.1.3 the image has no default password. Set the password for your login account in `sysconfig.txt` before the first boot. You can set the host name, Wi-Fi and other options in the same file.
 
-:::note
-For security, we recommend changing the default username and password before the first boot. Choose a strong, unique password. If you skip this step, change the default password immediately after logging in.
+:::warning[Set a password or use the serial console]
+If `user_password` is not set, the first boot stops before the network starts and asks for a password on the <Link to="/docs/mo-62a/low-level-development/serial-console">debug serial console</Link> (115200 baud, 8N1). SSH and the HDMI display cannot be used for this step, so without a USB-to-UART adapter the board cannot finish its first boot.
 :::
 
 1. Open the microSD card's **BOOT** drive on your computer after writing the image. If you have already ejected the card reader, reconnect it. Do not power on the board yet.
@@ -16,25 +16,30 @@ For security, we recommend changing the default username and password before the
 
    </div>
 
-2. Open the existing `sysconfig.txt` file in a plain-text editor. The screenshot below shows the original file before any changes.
+2. Open the existing `sysconfig.txt` file in a plain-text editor. In the file supplied with V1.1.3, the login section reads:
 
-   <div className="mo-tool-screenshot">
+   ```ini title="BOOT/sysconfig.txt — login section as supplied"
+   # ---- Login user (created with sudo access) --------------------------------
+   # Set a strong password here before powering on, or set it on the serial
+   # console (115200 8N1). Networking starts after enrollment and reboot.
+   user_name=debian
+   #user_password=
+   #user_realname=MO-62A User
+   ```
 
-   ![Original Mo62A sysconfig.txt showing the default login and commented-out optional settings](@site/static/img/getting-started/mo62a-sysconfig-default.png)
-
-   </div>
-
-   Change the values you need and remove the leading `#` to enable a commented-out setting. Use `key=value` without quotation marks. Edit existing entries rather than adding duplicates; leave settings you do not need commented out. Replace the default login details shown in the screenshot with your own username and a strong, unique password.
+   Change the values you need and remove the leading `#` to enable a commented-out setting. Use `key=value` without quotation marks. Edit existing entries rather than adding duplicates; leave settings you do not need commented out.
 
    **Login and hostname**
 
-   Replace the example username, password and hostname with your own values:
+   Set your username, password and hostname:
 
    ```ini title="BOOT/sysconfig.txt — login and hostname"
    user_name=alice
    user_password=replace-with-your-own-strong-password
    hostname=mo62a-lab
    ```
+
+   The password needs at least 12 characters from at least three of these classes: lowercase letters, uppercase letters, digits and other characters. It may not contain more than three identical characters in a row, and common dictionary words are rejected. If the password in the file is rejected, the first boot asks for a new one on the serial console.
 
    **Wi-Fi (optional)**
 
@@ -46,10 +51,10 @@ For security, we recommend changing the default username and password before the
    wifi_country=US
    ```
 
-   If you use Ethernet with DHCP, no network settings need to be changed in this file. For SSH public keys, a static Ethernet IP address, timezone and other options, see the <Link to="/docs/mo-62a/system-configuration/sysconfig-reference">sysconfig.txt reference</Link>.
+   If you use Ethernet with DHCP, no network settings need to be changed in this file. To log in with an SSH key, put one complete OpenSSH public key line in `user_ssh_key`; URLs are not accepted. For a static Ethernet IP address, timezone and other options, see the <Link to="/docs/mo-62a/system-configuration/sysconfig-reference">sysconfig.txt reference</Link>.
 
 3. Save the file as UTF-8 plain text without a BOM, keeping the name `sysconfig.txt` (not `sysconfig.txt.txt`). Safely eject the microSD card, then insert it into Mo62A and follow <Link to="/docs/mo-62a/getting-started/first-boot">First boot</Link> to connect and power on the board.
 
-The firmware processes `sysconfig.txt` automatically on the first boot and then deletes it from the BOOT partition. It is not read on subsequent boots. After logging in, check that your settings have taken effect; the file being deleted does not confirm that every setting was applied successfully.
+On the first boot the board sets the password, removes it from `sysconfig.txt`, creates its own SSH host keys and restarts. The network starts only after this restart; the board then applies the remaining settings and deletes `sysconfig.txt`. The file is not read on later boots. After logging in, check that your settings have taken effect; the file being deleted does not confirm that every setting was applied successfully.
 
 </section>

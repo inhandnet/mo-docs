@@ -1,20 +1,20 @@
 ---
 title: "sysconfig.txt reference"
-description: "Every setting that Mo62A applies from sysconfig.txt on the first boot: account, root, host name, SSH keys, locale, time zone, Wi-Fi and a static Ethernet address."
+description: "Every setting that Mo62A applies from sysconfig.txt on the first boot: account and password, host name, SSH key, locale, time zone, Wi-Fi and a static Ethernet address."
 sidebar_position: 3
 ---
 
-`sysconfig.txt` is a plain-text file on the `BOOT` partition of a freshly flashed card. On the first boot, Mo OS reads the supported settings and removes the file after processing. This is the supplied first-boot preconfiguration workflow; afterwards, use the normal Mo OS tools described in [Users & security settings](../mo-os/users-and-security.mdx) and [Network](../mo-os/network.mdx).
+`sysconfig.txt` is a plain-text file on the `BOOT` partition of a freshly flashed card. On the first boot, Mo OS first sets the account password and removes it from the file, then restarts, applies the other settings and removes the file. This is the supplied first-boot preconfiguration workflow; afterwards, use the normal Mo OS tools described in [Users & security settings](../mo-os/users-and-security.mdx) and [Network](../mo-os/network.mdx).
 
 :::info[Tested software]
-This page describes the file shipped with **Mo62A image V1.1.0** (built 2026-08-19). The current template is [`bin/sysconfig.txt`](https://github.com/inhandnet/Mo62A/blob/HEAD/bin/sysconfig.txt) in the Mo62A repository.
+This page describes the file shipped with **Mo62A image V1.1.3**, checked against the image source and on a V1.1.3 release candidate board. Images up to V1.1.1 shipped a public default password and root settings, which V1.1.3 removed. The current template is [`bin/sysconfig.txt`](https://github.com/inhandnet/Mo62A/blob/HEAD/bin/sysconfig.txt) in the Mo62A repository.
 :::
 
 ## File format
 
 - One setting per line, written as `key=value`. Everything after the first `=` is the value, so a password may contain spaces or symbols. Do not add quotation marks.
 - A line that starts with `#` is ignored. Remove the `#` to enable a setting.
-- Edit the file on any computer: the `BOOT` partition appears as a removable drive after flashing. See [Pre-configure the board](../getting-started/install-os.mdx#3-pre-configure-the-board-optional).
+- Edit the file on any computer: the `BOOT` partition appears as a removable drive after flashing. See [Pre-configure the board](../getting-started/install-os.mdx#3-pre-configure-the-board).
 - Unknown keys are ignored. Spaces before the key or value are removed, and a file saved with Windows line endings is accepted.
 
 ## Settings
@@ -23,21 +23,18 @@ This page describes the file shipped with **Mo62A image V1.1.0** (built 2026-08-
 
 | Key | Default | Meaning |
 |---|---|---|
-| `user_name` | `debian` (enabled) | Account to create. It joins the `sudo` group and can run `sudo` without a password. |
-| `user_password` | `123456` (enabled) | Password for that account. **Change it before the first boot**; the default is public. |
+| `user_name` | `debian` (enabled) | Account to create: up to 31 lowercase letters, digits, `_` and `-`, starting with a letter, and not `root`. It joins the `sudo` group; `sudo` asks for the account's password. |
+| `user_password` | off | Password for that account. There is no default: set it here or type it on the serial console during the first boot. At least 12 characters from at least three classes (lowercase, uppercase, digits, other), no more than three identical characters in a row, no common dictionary words. Removed from the file once it is set. |
 | `user_realname` | off | Full name shown by the desktop. Defaults to the username. |
 | `user_shell` | off (`bash`) | Login shell: `bash` or `zsh`. An unavailable shell falls back to `bash`. |
-| `user_ssh_key` | off | An OpenSSH public key line, or an `http://`, `https://` or `file://` URL to download one from, installed in the account's `~/.ssh/authorized_keys`. |
+| `user_ssh_key` | off | One complete OpenSSH public key line, installed in the account's `~/.ssh/authorized_keys`. URLs are not accepted, and a line that is not a valid public key is not installed. |
 
 
-If the account already exists, for example when `sysconfig.txt` is applied to a reused card, the shell and password are updated and the account is kept.
+The account also joins the `audio`, `video`, `render`, `input`, `plugdev`, `netdev`, `bluetooth`, `dialout`, `gpio` and `i2c` groups.
 
 ### Root account
 
-| Key | Default | Meaning |
-|---|---|---|
-| `root_password` | off | Sets a password for `root`, for the local console, serial console and `su`. Without it the root account stays locked. It does not enable root login over SSH with a password. |
-| `root_ssh_key` | off | Public key, or a URL to one, that allows root login over SSH with that key. |
+The `root` account stays locked and cannot log in over SSH; use `sudo` from the login account. V1.1.3 no longer supports `root_password` and `root_ssh_key`. If the file contains them, they are ignored and removed together with `user_password`.
 
 
 ### Host name
@@ -91,26 +88,28 @@ timezone=Europe/Berlin
 
 ## Check what was applied
 
-The first boot writes `/var/log/mo-62a-auto-config.log`. Review it for errors and check the resulting accounts, network connections and system settings; the final removal message alone does not prove every requested setting succeeded. Example log excerpt:
+After the restart, the first boot writes `/var/log/mo-62a-auto-config.log`. Review it for errors and check the resulting accounts, network connections and system settings; the final removal message alone does not prove every requested setting succeeded. Excerpt from a V1.1.3 release candidate board with `user_name`, `hostname` and `user_ssh_key` set:
 
 ```text
-[mo-62a-config] Starting (2026-04-13T19:38:17+00:00); config=/boot/firmware/sysconfig.txt
+[mo-62a-config] Starting (2026-12-11T02:32:31+00:00); config=/boot/firmware/sysconfig.txt
 [mo-62a-config] Parsed 3 active setting(s)
-[mo-62a-config] Setting hostname to mo62a-demo
-[mo-62a-config] Creating user USERNAME (shell /bin/bash)
-[mo-62a-config] Config applied and /boot/firmware/sysconfig.txt removed (2026-04-13T19:38:18+00:00)
+[mo-62a-config] Setting hostname to mo62a-lab
+usermod: no changes
+[mo-62a-config] Adding debian to device groups: audio,video,render,input,plugdev,netdev,bluetooth,dialout,gpio,i2c
+[mo-62a-config]   installed SSH key -> /home/debian/.ssh/authorized_keys
+[mo-62a-config] Config applied and /boot/firmware/sysconfig.txt removed (2026-12-11T02:32:32+00:00)
 ```
 
-The account name is replaced with `USERNAME` in this excerpt. Removing `sysconfig.txt` does not securely erase its previous contents from flash media. Use a temporary setup password and change it after setup; avoid keeping copies containing credentials. After the first boot, `ls /boot/firmware/sysconfig.txt` reports that the file no longer exists. To apply a new `sysconfig.txt`, flash the card again; the settings are not re-read on later boots.
+The host name is replaced with `mo62a-lab` in this excerpt. The password line had already been removed during account setup, so only three settings are counted. Removing `sysconfig.txt` does not securely erase its previous contents from flash media. Use a temporary setup password and change it after setup; avoid keeping copies containing credentials. After the first boot, `ls /boot/firmware/sysconfig.txt` reports that the file no longer exists. To apply a new `sysconfig.txt`, flash the card again; the settings are not re-read on later boots.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 |---|---|
-| The account was not created | Read `/var/log/mo-62a-auto-config.log`. The file must be on the `BOOT` partition, named exactly `sysconfig.txt`, with `user_name` enabled. |
-| Login with the chosen password fails | Make sure the line had no quotation marks or trailing spaces. Reset the password from the local desktop or serial console with `sudo passwd USERNAME`. |
+| The board does not appear on the network after the first power-on | Account setup is waiting for a password on the serial console, because `user_password` was missing or rejected. Connect the [serial console](../low-level-development/serial-console.mdx) and set it there. |
+| Login with the chosen password fails | Make sure the line had no quotation marks or trailing spaces. After five wrong passwords, password login stays locked for 10 minutes. An administrator can reset the password with `sudo passwd USERNAME`. |
 | Wi-Fi did not connect | `wifi_password` is required with `wifi_ssid`. Check the SSID spelling and the country code, then connect manually as described in [Network](../mo-os/network.mdx#wi-fi). |
-| The SSH key was not installed | The value must be a complete public key line or a reachable URL. Install it later with `ssh-copy-id`; see [Remote access](../mo-os/remote-access.mdx#use-ssh-keys). |
+| The SSH key was not installed | The value must be one complete public key line; URLs are not accepted. Install it later with `ssh-copy-id`; see [Remote access](../mo-os/remote-access.mdx#use-ssh-keys). |
 | The file is still on the card | The first boot did not complete. Check `/var/log/mo-62a-firstboot-install.log`. |
 
 
