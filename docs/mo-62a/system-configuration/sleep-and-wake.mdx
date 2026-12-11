@@ -1,0 +1,114 @@
+---
+title: "Sleep, wake-up & watchdog"
+description: "Put Mo62A into Deep Sleep or suspend-to-idle, wake it at a set time with the battery-backed RTC, and how the PMIC watchdog behaves around sleep."
+sidebar_position: 4
+---
+
+Mo62A can suspend to RAM. In **Deep Sleep** the Cortex-A53 cores and most of the SoC are powered down while the memory keeps its contents, so the board resumes where it stopped instead of booting again. The battery-backed RTC on the board can wake it at a set time. Images from **V1.1.3** also enable the PMIC watchdog, which resets the board if the system stops responding; it is paused while the board sleeps.
+
+:::info[Tested software]
+Tested in December 2026 on one Mo62A with V1.1.3 release candidate images: 43 Deep Sleep cycles of 30–289 s and 40 suspend-to-idle cycles of 30 s. Every cycle was woken by the external RTC alarm, no earlier than the alarm time. The PMIC watchdog reset and AI inference after wake-up were tested as well.
+:::
+
+## Sleep states
+
+`/sys/power/state` lists the states the kernel offers and `/sys/power/mem_sleep` the variant used for `mem`. On Mo62A, `mem` is Deep Sleep by default:
+
+```bash
+cat /sys/power/state      # freeze mem
+cat /sys/power/mem_sleep  # s2idle [deep]
+```
+
+| State | Command | Measured power |
+|---|---|---|
+| Deep Sleep | `rtcwake -m mem` | About 0.28 W |
+| Suspend-to-idle | `rtcwake -m freeze` | About 1.79 W |
+
+- **Deep Sleep:** processes are frozen and devices suspended; the A53 cores and most SoC domains are off and the memory stays in self-refresh.
+- **Suspend-to-idle:** processes are frozen and devices suspended; the SoC stays powered and the cores idle.
+
+Both states were woken by the external RTC alarm in testing.
+
+The measurement conditions and readings are in [Power & thermal](../hardware-development/power-and-thermal.mdx#low-power-states).
+
+## Sleep for a set time
+
+`rtc0` is the battery-backed PCF85263 RTC. `rtcwake` sets its alarm and suspends the board; the command returns after the board has resumed.
+
+```bash
+sudo rtcwake -d rtc0 -m mem -s 60
+```
+
+`-s 60` sets the alarm 60 seconds after the command starts. Freezing processes and suspending devices takes part of that time, so the board itself sleeps slightly less than 60 seconds. In testing, `rtcwake` returned 2.5–4.5 s after the set time from Deep Sleep and 1.5–2 s after it from suspend-to-idle.
+
+After the board resumes from Deep Sleep, confirm that the RTC alarm woke it:
+
+```bash
+sudo dmesg | grep 'wakeup source'
+```
+
+`wakeup source:0x20` means the MCU GPIO wake-up, which the RTC alarm uses. Suspend-to-idle does not go through the SoC's Device Manager, so this line is not meaningful there. `cat /sys/power/suspend_stats/success` counts completed suspend and resume cycles in both states.
+
+### Keep other devices from waking the board
+
+USB keyboards, mice and the USB controllers are wake-up sources by default, so a key press or mouse movement may end the sleep early. To rely on the RTC alarm only, list the enabled wake-up sources and disable the USB ones before sleeping:
+
+```bash
+for f in $(find /sys/devices -path '*/power/wakeup'); do
+  [ "$(cat "$f")" = enabled ] && echo "${f%/power/wakeup}"
+done
+for f in /sys/bus/usb/devices/*/power/wakeup /sys/devices/platform/bus@f0000/f9*0000.dwc3-usb/power/wakeup; do
+  echo disabled | sudo tee "$f" >/dev/null
+done
+```
+
+The setting lasts until the next boot. All tests on this page disabled the USB wake-up sources this way; waking the board from a USB device was not tested.
+
+## What changes after wake-up
+
+- Devices resume one after another (`/sys/power/pm_async` is `0`), which keeps the resume order fixed. From the wake-up to `PM: suspend exit` took about 3.2 s after Deep Sleep and about 1.2 s after suspend-to-idle.
+- The Ethernet link comes back by itself: within 0.2 s of `PM: suspend exit` after Deep Sleep, and 2–3 s after it after suspend-to-idle.
+- USB devices are reset and may be enumerated again, so their device names can change.
+- The C7x DSP and the MCU R5F are stopped before sleeping and their firmware is started again on resume. Applications that talk to them over RPMsg must reconnect. AI inference on the C7x worked after both sleep states.
+- The HDMI output restores its previous mode.
+
+## microSD card speed
+
+From V1.1.3 the root microSD card runs in 3.3 V high-speed mode (50 MHz). In 1.8 V UHS mode the board could hang while the card was initialised again after Deep Sleep. UHS-I cards work in this mode at lower transfer rates: on the test card, sequential reads (512 MiB, direct I/O) ran at 21.8–23.7 MB/s and writes (256 MiB, flushed) at 18.3–18.7 MB/s.
+
+## PMIC watchdog
+
+The TPS65931211 PMIC has a watchdog on its own I²C bus (`/dev/i2c-4`). The `tps6594_qa_wdt` driver answers the PMIC while systemd feeds `/dev/watchdog-pmic`; if systemd stops responding for 60 seconds, the PMIC resets the board.
+
+```bash
+systemctl show -p RuntimeWatchdogUSec -p WatchdogDevice
+w=/sys/class/watchdog/$(basename "$(readlink -f /dev/watchdog-pmic)")
+cat $w/identity $w/state $w/timeout $w/bootstatus
+```
+
+- **During sleep** the driver returns the watchdog to its hold state before the system suspends and starts it again after user space has resumed. A hang between those two points is not detected.
+- **After a watchdog reset** the next boot reports it: `dmesg | grep tps6594-qa-wdt` shows `previous reset was caused by the PMIC watchdog`, and `bootstatus` is `32` (card reset). In testing, the board reset 62.6 s after the last keepalive.
+- **To turn the watchdog off**, add a systemd drop-in and re-execute systemd; `state` then reads `inactive`. Delete the file and run `daemon-reexec` again to turn it back on:
+
+```bash
+sudo mkdir -p /etc/systemd/system.conf.d
+printf '[Manager]\nRuntimeWatchdogSec=0\n' | sudo tee /etc/systemd/system.conf.d/90-watchdog-off.conf
+sudo systemctl daemon-reexec
+```
+
+Timeouts other than 60 s were not tested.
+
+## Limitations
+
+- Only the external RTC wake-up was tested.
+- Sleep cycles of up to 289 s were tested; longer sleeps were not.
+- The I/O Only Plus DDR and Partial I/O modes of the AM62A are not supported.
+- The MCU R5F runs the [MCU console](../real-time-cores/mcu-console.mdx) firmware by default. Firmware that synchronizes with the DM R5F and the C7x at start-up, such as the TI echo example, stops answering on the fifth start after a board boot; with it loaded, suspend-to-idle is refused after four cycles. Deep Sleep is not affected. See [Known issues](../real-time-cores/examples.mdx#the-ti-echo-example-hangs-after-repeated-reloads).
+- TI's Processor SDK documentation states that its real-time Linux kernel does not support low-power modes. The Mo62A image uses a real-time kernel with suspend enabled; it was validated with the tests above, not with TI's.
+
+## Related pages
+
+- [Power & thermal](../hardware-development/power-and-thermal.mdx): supply ratings and measured power.
+- [Storage & boot](./storage-and-boot.mdx): the microSD layout and boot entries.
+- [Device tree overlays](./device-tree-overlays.mdx): fixed I²C bus numbers from V1.1.3.
+- [Real-time cores](../real-time-cores/index.mdx): the MCU R5F firmware.
