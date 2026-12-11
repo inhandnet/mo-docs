@@ -12,14 +12,20 @@
   {
    "id": "fcc",
    "name": "FCC (US)",
-   "status": "in-progress",
-   "files": []
+   "status": "certified",
+   "files": [
+    "Mo68A_fcc_sdoc_V1.0-20261207.pdf",
+    "Mo68A_fcc_test_report_V1.0-20261207.pdf"
+   ]
   },
   {
    "id": "ic",
    "name": "IC (Canada, ISED)",
-   "status": "in-progress",
-   "files": []
+   "status": "certified",
+   "files": [
+    "Mo68A_ised_attestation_V1.0-20261207.pdf",
+    "Mo68A_ised_test_report_V1.0-20261207.pdf"
+   ]
   },
   {
    "id": "rohs",

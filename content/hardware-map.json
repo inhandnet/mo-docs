@@ -301,6 +301,38 @@
     {
       "source": "hardware/products/mo68a/files/Mo68A_mechanical_drawing_V1.1-20261029.pdf",
       "target": "downloads/hardware/mo68a/Mo68A_mechanical_drawing_V1.1-20261029.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_fcc_sdoc_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_fcc_sdoc_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_fcc_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_fcc_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ised_attestation_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ised_attestation_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ised_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ised_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_emc_attestation_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_emc_attestation_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_emc_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_emc_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_safety_attestation_V1.0-20261209.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_safety_attestation_V1.0-20261209.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_safety_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_safety_test_report_V1.0-20261207.pdf"
     }
   ]
 }
