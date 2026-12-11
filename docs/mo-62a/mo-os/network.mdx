@@ -215,6 +215,17 @@ To pre-configure Wi-Fi before the first boot, set `wifi_ssid`, `wifi_password` a
 
 BLE is configured separately from Wi-Fi, although both share the CON1 antenna. BlueZ provides command-line control, while **Bluetooth Manager** (Blueman) provides device discovery and pairing on the desktop. Pairing establishes a bond; connecting establishes a live link. GATT service discovery and characteristic reads/writes are separate operations and depend on the peripheral.
 
+### Turn Bluetooth on
+
+From V1.1.3, Bluetooth is off by default: the service that attaches the Bluetooth controller and the BlueZ service are disabled, and no controller (`hci0`) exists. To turn Bluetooth on and keep it on after a restart:
+
+```bash
+sudo systemctl unmask dbus-org.bluez.service
+sudo systemctl enable --now rtk-hciattach.service bluetooth.service
+```
+
+The first command removes the block on BlueZ's D-Bus name, the second starts the controller and BlueZ now and at every boot. To turn Bluetooth off again, run `sudo systemctl disable --now bluetooth.service rtk-hciattach.service`. Images up to V1.1.1 start Bluetooth by default.
+
 ### Command line
 
 Confirm that the Bluetooth service is active, then open BlueZ's interactive controller:
