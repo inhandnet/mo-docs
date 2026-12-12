@@ -118,18 +118,17 @@ For a product-level maximum-power or thermal claim, also specify the final enclo
 
 ## Low-power states {#low-power-states}
 
-On December 10, 2026, the supply power of one Mo62A was read idle and in both sleep states on V1.1.3 release candidate images, with the MCU R5F running the MCU console firmware, the V1.1.3 default. According to the operator the connections were the same as for the workload measurements above; the kernel did not detect the CSI camera during these readings. Each sleep was started with `rtcwake` and ended by the external RTC alarm, and the meter was read while the board slept. The values are meter display readings; power is calculated as voltage × current.
+On December 10, 2026, the supply power of one Mo62A was read idle and in suspend-to-idle on V1.1.3 release candidate images, with the MCU R5F running the MCU console firmware, the V1.1.3 default. According to the operator the connections were the same as for the workload measurements above; the kernel did not detect the CSI camera during these readings. Each sleep was started with `rtcwake` and ended by the external RTC alarm, and the meter was read while the board slept. The values are meter display readings; power is calculated as voltage × current.
 
 | State | Voltage (V) | Current (A) | Power (W, V × I) |
 |---|---|---|---|
 | Idle, no workload | 5.1 | 0.7 | about 3.6 |
 | Suspend-to-idle (`rtcwake -m freeze`) | 5.115 | 0.349 | 1.785 |
-| Deep Sleep (`rtcwake -m mem`) | 5.126 | 0.055 | 0.282 |
 
-The idle value is one reading; the two sleep states were read three times each, with identical results.
+The idle value is one reading; suspend-to-idle was read three times, with identical results. From V1.1.3, `rtcwake -m mem` selects suspend-to-idle as well.
 
 - The idle reading has two significant figures (current read to 0.1 A). It is lower than P0 above (4.28 W on V1.1.0 with the performance governor); the two were taken with different images and settings and are not a like-for-like comparison.
-- In Deep Sleep the memory stays in self-refresh; the reading covers everything on the board that stays powered and is not broken down further.
+- Deep Sleep was also read on those release candidates: 5.126 V, 0.055 A, 0.282 W. Released images do not offer Deep Sleep, because the camera and AI pipelines stop working after it; see [Why not Deep Sleep](/docs/mo-62a/system-configuration/sleep-and-wake/#why-not-deep-sleep).
 - Power while entering or leaving sleep, and the average over a complete sleep and wake cycle, were not measured.
 
 How to put the board to sleep and what changes after wake-up: [Sleep, wake-up & watchdog](/docs/mo-62a/system-configuration/sleep-and-wake/).
