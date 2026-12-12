@@ -83,7 +83,7 @@ ipc.r5fss0_0              = "NONE";
 ipc.c75ss0_0              = "NONE";
 ```
 
-The [MCU console](./mcu-console.mdx) does this. It then passed 30 consecutive stop, load and start cycles, and the C7x AI benchmark was unaffected. Image V1.1.3 boots the MCU console by default for this reason: [suspend-to-idle](../system-configuration/sleep-and-wake.mdx) stops and restarts the MCU R5F in every cycle, so with the TI example loaded it is refused from the fifth cycle after a board boot. Deep Sleep is not affected. If your firmware really needs IPC with the C7x or DM R5F, it must also handle repeated starts on both sides; that case has not been tested on Mo62A.
+The [MCU console](./mcu-console.mdx) does this. It then passed 30 consecutive stop, load and start cycles, and the C7x AI benchmark was unaffected. Image V1.1.3 boots the MCU console by default for this reason: [suspend-to-idle](../system-configuration/sleep-and-wake.mdx) stops and restarts the MCU R5F in every cycle, so with the TI example loaded it is refused from the fifth cycle after a board boot. If your firmware really needs IPC with the C7x or DM R5F, it must also handle repeated starts on both sides; that case has not been tested on Mo62A.
 
 The test script is <AssetLink href="/downloads/real-time-cores/reload-cycle.sh" download>reload-cycle.sh</AssetLink>. Put it next to the `rpmsg_echo_latency` program from [Linux communication](./rpmsg.mdx#measure-the-round-trip) and run `sudo bash reload-cycle.sh <firmware name> <cycles>`; it loads the firmware repeatedly, waits for the "end point 14" log line, and runs an echo test each time. Expect to reboot if you run it with the unmodified TI example.
 
