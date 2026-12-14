@@ -35,7 +35,7 @@ Mo 系列软硬件文档源仓库，维护教程、规格、媒体、设计资�
       <td align="left">维护培训，不进入产品导航</td>
     </tr>
     <tr>
-      <td align="left"><code>content/hardware-map.json</code></td>
+      <td align="left"><code>hardware/products/&lt;board&gt;/hardware-map.json</code>、<code>content/hardware-map.json</code></td>
       <td align="left">硬件源文件与文档路由、公开素材的映射</td>
     </tr>
     <tr>
@@ -51,7 +51,7 @@ Mo 系列软硬件文档源仓库，维护教程、规格、媒体、设计资�
 
 普通正文写 Markdown；选项卡、媒体、下载和版本表调用标准组件，实现统一放在 developer。允许导入共享正文和媒体文件。内容规则拒绝 Hooks、网络请求、任意 JavaScript、内联样式和 developer 内部 `src/` 导入；代码围栏中的教学代码不受影响。Excel 保留为原始资料或附件，新增结构化网页数据采用 JSON。
 
-每个文件只在 `hardware/` 下维护一份，`content/hardware-map.json` 把硬件页面与附件纳入 `/docs/` 导航；培训、来源和许可证据继续保留。
+每个文件只在 `hardware/` 下维护一份，每块板的 `hardware-map.json`（共享配件栏目用 `content/hardware-map.json`）把硬件页面与附件纳入 `/docs/` 导航，每块板的 `accessories.json` 列出它的配件；培训、来源和许可证据继续保留。
 
 ## Mo 系列仓库协同
 

@@ -3,12 +3,13 @@
   "contract_version": 1,
   "kind": "content",
   "repository": "developer",
-  "commit": "2c30e05393eef65d24fd95a25f0f8da8aa24dd36",
+  "commit": "5106c6ffd61492389a099dba70ab6b3d7d584569",
   "files": {
     "content.mjs": "94a01f4f7f7afe13df67573bdc808769c8189c52159bac5d594853632df1721d",
-    "content-map.mjs": "f1811468bbd915069df1d84e084b30b8eea756f63583ceebc630ae2b7d6ba70b",
+    "content-map.mjs": "ae86e47c3a80a5c2e7e2ed0b3c42d0006971d47ff9b539034ff6f0f3cca6b72b",
+    "accessories.mjs": "6effaff87d9f8169bf98fce361f11b20b19d091c44424c0994205afbd78cd084",
     "resources.mjs": "9ee826f430d5f597e2e071504002ed61b35548e94a9d7711549ba8325d616c91",
-    "specifications.mjs": "580c945bef90c8ac81b6037557dc7ec63b009f17cfbc809748db7a5854d7f332",
-    "check.mjs": "de02ea2911cef04d5100123fe5ac106092aff735ec3696b2545caf5e23f301c8"
+    "specifications.mjs": "cf0cbfbefba5bd1d3a78e8a05a0c95c96da79fb61096a41188a737a59e420a0d",
+    "check.mjs": "b1bd8f7a579052576f0a5b356aeee9d4c6d95c3cbf1292c8c5f694a02442baf6"
   }
 }

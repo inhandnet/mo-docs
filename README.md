@@ -35,8 +35,8 @@ The unified website serves all documentation, including hardware pages and their
       <td align="left">Maintenance training; excluded from product navigation</td>
     </tr>
     <tr>
-      <td align="left"><code>content/hardware-map.json</code></td>
-      <td align="left">Hardware source-to-document route and public asset mapping</td>
+      <td align="left"><code>hardware/products/&lt;board&gt;/hardware-map.json</code>, <code>content/hardware-map.json</code></td>
+      <td align="left">Hardware source-to-document route and public asset mapping: one map per board, plus the shared accessory section</td>
     </tr>
     <tr>
       <td align="left"><code>validation/</code></td>
@@ -51,7 +51,7 @@ The unified website serves all documentation, including hardware pages and their
 
 Write normal Markdown. Use registered components for tabs, media, downloads and version tables; component implementation belongs in developer. Shared content and media imports are allowed. Hooks, network requests, arbitrary JavaScript, inline styles and imports from developer's internal `src/` are rejected by the content contract. Teaching code inside fenced code blocks is unaffected. Excel remains a source document or attachment; new structured web data uses JSON.
 
-Each file has one maintained source under `hardware/`; `content/hardware-map.json` places hardware pages and assets in the `/docs/` navigation. Training and source/license evidence remain in the repository.
+Each file has one maintained source under `hardware/`; each board's `hardware-map.json` (and `content/hardware-map.json` for the shared accessory section) places hardware pages and assets in the `/docs/` navigation, and each board's `accessories.json` lists its accessories. Training and source/license evidence remain in the repository.
 
 ## Mo series repository architecture
 
