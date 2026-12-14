@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "product": "mo-62a",
+  "updated": "2026-10-28",
+  "accessories": [
+    {
+      "id": "usb-c-power-supply",
+      "order": 10,
+      "name": "USB-C power supply",
+      "spec": "5 V / 5 A; interchangeable CN / US / EU / UK AC plugs",
+      "category": "power",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/",
+      "options": [
+        "CN AC plug",
+        "US AC plug",
+        "EU AC plug",
+        "UK AC plug"
+      ]
+    },
+    {
+      "id": "microsd-card",
+      "order": 20,
+      "name": "microSD card",
+      "spec": "SanDisk 32 GB, Class 10 / U1 / A1",
+      "category": "storage",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/"
+    },
+    {
+      "id": "cooling-fan",
+      "order": 30,
+      "name": "Cooling fan",
+      "spec": "3007 speed-controlled blower, silver type A; 5 V PWM, 4-pin",
+      "category": "cooling",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/"
+    },
+    {
+      "id": "wifi-antenna",
+      "order": 40,
+      "name": "Wi-Fi antenna",
+      "spec": "External Wi-Fi antenna, 55 mm lead, U.FL",
+      "category": "wireless",
+      "tier": "inhand-selection",
+      "status": "selected",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/"
+    },
+    {
+      "id": "rtc-battery",
+      "order": 60,
+      "name": "RTC battery",
+      "spec": "CR2032, 2-pin 1.0 mm connector, 50 mm lead",
+      "category": "power",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/"
+    },
+    {
+      "id": "ttl-debug-cable",
+      "order": 70,
+      "name": "TTL debug cable",
+      "spec": "USB to 3.3 V TTL UART, 1 m",
+      "category": "debug",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/"
+    },
+    {
+      "id": "micro-hdmi-cable",
+      "order": 80,
+      "name": "micro HDMI cable",
+      "spec": "micro HDMI to HDMI, 1 m",
+      "category": "display",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/"
+    },
+    {
+      "id": "camera-module",
+      "order": 100,
+      "name": "Camera module",
+      "spec": "Waveshare IMX219-160, 160° field of view; matching FPC cable required",
+      "category": "camera",
+      "tier": "inhand-selection",
+      "status": "tested",
+      "shop_url": null,
+      "docs_url": "/docs/mo-62a/accessories/supported-accessories/",
+      "reference_url": "https://www.waveshare.net/shop/IMX219-160-Camera.htm"
+    }
+  ]
+}

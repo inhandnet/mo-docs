@@ -6,12 +6,23 @@ function relativePath(value) {
     !value.startsWith('/') && !value.split('/').some(part => part === '..' || part === '.' || !part);
 }
 
-export function validateContentMap(root, map) {
+// Top-level documentation sections with their own index page, e.g. docs/<board>/.
+function sections(root) {
+  const docs = path.join(root, 'docs');
+  if (!fs.existsSync(docs)) return [];
+  return fs.readdirSync(docs, {withFileTypes: true}).filter(entry => entry.isDirectory() &&
+    ['index.md', 'index.mdx'].some(name => fs.existsSync(path.join(docs, entry.name, name)))).map(entry => entry.name).sort();
+}
+
+// Mapped hardware pages must not replace the documentation index or a board's
+// index page. developer passes its registry product ids as `products`; source
+// CI, which has no registry, reserves every top-level section with an index.
+export function validateContentMap(root, map, {products = sections(root)} = {}) {
   if (map.schema_version !== 1 || !Array.isArray(map.routes) || !Array.isArray(map.assets)) {
     throw new Error('Unsupported content-map schema.');
   }
-  const output = new Set(['docs/index.md', 'docs/mo-62a/index.md', 'docs/mo-68a/index.md']);
-  const routes = new Set(['', 'mo-62a/', 'mo-68a/']);
+  const output = new Set(['docs/index.md', ...products.map(id => `docs/${id}/index.md`)]);
+  const routes = new Set(['', ...products.map(id => `${id}/`)]);
   function source(name) {
     if (!relativePath(name)) throw new Error(`Invalid source path: ${name}`);
     const file = path.resolve(root, name);
@@ -46,4 +57,54 @@ export function validateContentMap(root, map) {
     unique(`static/${entry.target}`);
   }
   return map;
+}
+
+// Hardware maps are maintained per product: hardware/products/<dir>/hardware-map.json
+// holds that product's routes and assets ({schema_version: 1, product, routes,
+// assets}); content/hardware-map.json keeps shared sections only. `products`
+// lists {id, hardware} (developer passes its registry; source CI derives them
+// from hardware/products/<dir> with the id-without-dashes convention). Returns
+// the combined map, checked by validateContentMap across all files, and the
+// files that were read.
+export function loadHardwareMaps(root, {products} = {}) {
+  const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const exists = file => fs.existsSync(path.join(root, file));
+  const files = [], routes = [], assets = [];
+  let list = products;
+  if (!list) {
+    const dir = path.join(root, 'hardware/products');
+    list = fs.existsSync(dir) ? fs.readdirSync(dir, {withFileTypes: true}).filter(entry => entry.isDirectory()).flatMap(entry => {
+      const file = `hardware/products/${entry.name}/hardware-map.json`;
+      if (!exists(file)) return [];
+      const id = read(file).product;
+      if (typeof id !== 'string' || id.replaceAll('-', '') !== entry.name) throw new Error(`${file}: product ${id} does not match its directory`);
+      return [{id, hardware: `hardware/products/${entry.name}`}];
+    }) : [];
+  }
+  const ids = list.map(product => product.id);
+  if (exists('content/hardware-map.json')) {
+    const map = read('content/hardware-map.json');
+    if (map.schema_version !== 1 || !Array.isArray(map.routes) || !Array.isArray(map.assets)) throw new Error('content/hardware-map.json: unsupported schema');
+    for (const entry of map.routes) if (ids.includes(String(entry.route).split('/')[0])) throw new Error(`content/hardware-map.json: route ${entry.route} belongs in that product's hardware-map.json`);
+    for (const entry of [...map.routes, ...map.assets]) if (String(entry.source).startsWith('hardware/products/')) throw new Error(`content/hardware-map.json: ${entry.source} belongs in that product's hardware-map.json`);
+    files.push({file: 'content/hardware-map.json', product: null});
+    routes.push(...map.routes); assets.push(...map.assets);
+  }
+  for (const {id, hardware} of list) {
+    const file = `${hardware}/hardware-map.json`;
+    if (!exists(file)) continue;
+    const map = read(file);
+    if (map.schema_version !== 1 || map.product !== id || !Array.isArray(map.routes) || !Array.isArray(map.assets) ||
+        Object.keys(map).some(key => !['schema_version', 'product', 'routes', 'assets'].includes(key))) {
+      throw new Error(`${file}: expected {schema_version: 1, product: "${id}", routes, assets}`);
+    }
+    for (const entry of map.routes) {
+      if (!String(entry.route).startsWith(`${id}/`) || !String(entry.original).startsWith(`docs/${id}/`)) throw new Error(`${file}: route ${entry.route} must stay in ${id}/ and docs/${id}/`);
+    }
+    for (const entry of [...map.routes, ...map.assets]) if (!String(entry.source).startsWith(`${hardware}/`)) throw new Error(`${file}: source ${entry.source} must be inside ${hardware}/`);
+    files.push({file, product: id});
+    routes.push(...map.routes); assets.push(...map.assets);
+  }
+  // Without a registry, validateContentMap reserves every documentation section as before.
+  return {map: validateContentMap(root, {schema_version: 1, routes, assets}, products ? {products: ids} : {}), files};
 }

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "product": "mo-68a",
+  "routes": [
+    {
+      "route": "mo-68a/accessories/hat-compatibility/",
+      "source": "hardware/products/mo68a/accessories/hat-compatibility.en-US.md",
+      "original": "docs/mo-68a/accessories/hat-compatibility.mdx"
+    },
+    {
+      "route": "mo-68a/accessories/",
+      "source": "hardware/products/mo68a/accessories/index.en-US.md",
+      "original": "docs/mo-68a/accessories/index.mdx"
+    },
+    {
+      "route": "mo-68a/accessories/supported-accessories/",
+      "source": "hardware/products/mo68a/accessories/supported-accessories.en-US.md",
+      "original": "docs/mo-68a/accessories/supported-accessories.mdx"
+    },
+    {
+      "route": "mo-68a/compliance/certifications/",
+      "source": "hardware/products/mo68a/compliance/certifications.en-US.md",
+      "original": "docs/mo-68a/compliance/certifications.mdx"
+    },
+    {
+      "route": "mo-68a/compliance/declarations/",
+      "source": "hardware/products/mo68a/compliance/declarations.en-US.md",
+      "original": "docs/mo-68a/compliance/declarations.mdx"
+    },
+    {
+      "route": "mo-68a/compliance/",
+      "source": "hardware/products/mo68a/compliance/index.en-US.md",
+      "original": "docs/mo-68a/compliance/index.mdx"
+    },
+    {
+      "route": "mo-68a/compliance/integration-notes/",
+      "source": "hardware/products/mo68a/compliance/integration-notes.en-US.md",
+      "original": "docs/mo-68a/compliance/integration-notes.mdx"
+    },
+    {
+      "route": "mo-68a/compliance/regulatory-and-safety/",
+      "source": "hardware/products/mo68a/compliance/regulatory-and-safety.en-US.md",
+      "original": "docs/mo-68a/compliance/regulatory-and-safety.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/hardware-interfaces/",
+      "source": "hardware/products/mo68a/hardware-development/hardware-interfaces.en-US.md",
+      "original": "docs/mo-68a/hardware-development/hardware-interfaces.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/hardware-revisions/",
+      "source": "hardware/products/mo68a/hardware-development/hardware-revisions.en-US.md",
+      "original": "docs/mo-68a/hardware-development/hardware-revisions.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/",
+      "source": "hardware/products/mo68a/hardware-development/index.en-US.md",
+      "original": "docs/mo-68a/hardware-development/index.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/mechanical/",
+      "source": "hardware/products/mo68a/hardware-development/mechanical.en-US.md",
+      "original": "docs/mo-68a/hardware-development/mechanical.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/overview/",
+      "source": "hardware/products/mo68a/hardware-development/overview.en-US.md",
+      "original": "docs/mo-68a/hardware-development/overview.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/power-and-thermal/",
+      "source": "hardware/products/mo68a/hardware-development/power-and-thermal.en-US.md",
+      "original": "docs/mo-68a/hardware-development/power-and-thermal.mdx"
+    },
+    {
+      "route": "mo-68a/hardware-development/schematics/",
+      "source": "hardware/products/mo68a/hardware-development/schematics.en-US.md",
+      "original": "docs/mo-68a/hardware-development/schematics.mdx"
+    }
+  ],
+  "assets": [
+    {
+      "source": "hardware/products/mo68a/reference-assets/img/boards/mo-68a.png",
+      "target": "img/boards/mo-68a.png"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_datasheet_V1.1-20261026.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_datasheet_V1.1-20261026.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/SHA256SUMS.txt",
+      "target": "downloads/hardware/mo68a/SHA256SUMS.txt"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_pinout_V1.0-20261028.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_pinout_V1.0-20261028.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_3d_model_V1.1-20261029.stp.zip",
+      "target": "downloads/hardware/mo68a/Mo68A_3d_model_V1.1-20261029.stp.zip"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_schematic_V1.1-20261021.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_schematic_V1.1-20261021.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_component_placement_V1.1-20260506.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_component_placement_V1.1-20260506.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_2d_dxf_V1.1-20261029.dxf",
+      "target": "downloads/hardware/mo68a/Mo68A_2d_dxf_V1.1-20261029.dxf"
+    },
+    {
+      "source": "hardware/products/mo68a/validation/power-thermal/files/mo68a-power-temperature-20261028.json",
+      "target": "downloads/hardware/mo68a-power-temperature-20261028.json"
+    },
+    {
+      "source": "hardware/products/mo68a/images/mo68a-power-temperature-20261028.svg",
+      "target": "img/hardware-development/mo68a-power-temperature-20261028.svg"
+    },
+    {
+      "source": "hardware/products/mo68a/images/mo68a-connectors-v11.webp",
+      "target": "img/hardware-development/mo68a-connectors-v11.webp"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_mechanical_drawing_V1.1-20261029.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_mechanical_drawing_V1.1-20261029.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_fcc_sdoc_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_fcc_sdoc_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_fcc_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_fcc_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ised_attestation_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ised_attestation_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ised_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ised_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_emc_attestation_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_emc_attestation_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_emc_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_emc_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_safety_attestation_V1.0-20261209.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_safety_attestation_V1.0-20261209.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_ce_safety_test_report_V1.0-20261207.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_ce_safety_test_report_V1.0-20261207.pdf"
+    }
+  ]
+}

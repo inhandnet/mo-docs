@@ -17,8 +17,14 @@ test('documentation contains only Mo boards and their shared family resources', 
 });
 
 test('shared MDX imports and category landing pages exist', async () => {
-  // Hardware pages are generated from content/hardware-map.json at build time.
-  const generated = new Set(JSON.parse(await fs.readFile(new URL('../content/hardware-map.json', import.meta.url), 'utf8')).routes.map(entry => entry.original));
+  // Hardware pages are generated at build time from the shared map
+  // (content/hardware-map.json) and each product's hardware-map.json.
+  const maps = ['content/hardware-map.json', ...(await fs.readdir(new URL('../hardware/products/', import.meta.url))).map(dir => `hardware/products/${dir}/hardware-map.json`)];
+  const generated = new Set();
+  for (const file of maps) {
+    const text = await fs.readFile(new URL(`../${file}`, import.meta.url), 'utf8').catch(() => null);
+    if (text) for (const entry of JSON.parse(text).routes) generated.add(entry.original);
+  }
   for (const file of await fs.readdir(root, {recursive: true})) {
     if (file.endsWith('.mdx')) {
       const source = await fs.readFile(new URL(file, root), 'utf8');

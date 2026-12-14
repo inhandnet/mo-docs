@@ -1,7 +1,8 @@
 # Hardware contributions
 
 Use the [mo-docs contribution workflow](../CONTRIBUTING.md). Hardware source paths
-start with `hardware/`; content mapping is at `content/hardware-map.json`.
+start with `hardware/`; each board's content mapping is at
+`hardware/products/<board>/hardware-map.json` (shared accessory pages: `content/hardware-map.json`).
 
 ## Releases
 
