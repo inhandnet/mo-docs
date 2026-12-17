@@ -21,7 +21,7 @@
 | 产品与接口图片 | `hardware/products/<产品>/images/` |
 | 测试记录与原始数据 | `hardware/products/<产品>/validation/<类别>/` |
 | 共用配件 | `hardware/accessories/` |
-| 网站页面与附件登记 | `content/hardware-map.json` |
+| 网站页面与附件登记 | 每块板的 `hardware/products/<板>/hardware-map.json`（共享配件栏目：`content/hardware-map.json`） |
 
 正文中的 `/img/...`、`/downloads/...` 是网站路径，GitHub 预览里不显示属正常，需在网站预览中检查。
 
@@ -37,7 +37,7 @@
 
 ## 4. 编辑与预览
 
-在自己的分支中打开 `.md` 文件，点铅笔 **Edit this file**。保留文件顶部两条 `---` 之间的标题、描述、排序字段；页面地址由 `content/hardware-map.json` 维护，不要自行加 `slug`。
+在自己的分支中打开 `.md` 文件，点铅笔 **Edit this file**。保留文件顶部两条 `---` 之间的标题、描述、排序字段；页面地址由该板的 `hardware/products/<板>/hardware-map.json`维护，不要自行加 `slug`。
 
 ![GitHub 官方文件编辑按钮](images/edit-file.png)
 
@@ -57,7 +57,7 @@
 
 ![GitHub 官方上传文件入口](images/upload-files.png)
 
-网页单文件上限 25 MiB；更大的文件请软件维护者用本地 Git 提交。上传前确认是最终版本、能正常打开、来源与许可齐全。附件要在网站上提供下载时，在 PR 里写明源文件路径和希望出现的页面，由维护者登记 `content/hardware-map.json` 的 `assets` 并核对 SHA-256——仓库里有文件不等于网站上有下载。
+网页单文件上限 25 MiB；更大的文件请软件维护者用本地 Git 提交。上传前确认是最终版本、能正常打开、来源与许可齐全。附件要在网站上提供下载时，在 PR 里写明源文件路径和希望出现的页面，由维护者登记该板的 `hardware/products/<板>/hardware-map.json`的 `assets` 并核对 SHA-256——仓库里有文件不等于网站上有下载。
 
 ## 7. 创建 Pull request
 
@@ -89,7 +89,7 @@ PR 标题用英文规范，正文可用中文写：改动范围、来源、适�
 | 不能保存或建分支 | 先登录并确认 Write 权限，或改用 Fork |
 | CI 报提交标题不合法 | 修改 PR 标题；历史提交请维护者处理 |
 | GitHub 中图片不显示 | 站点路径在 GitHub 中不解析，到网站预览确认 |
-| 仓库有附件但网站没有 | 检查 `content/hardware-map.json` 是否登记且页面已链接 |
+| 仓库有附件但网站没有 | 检查该板的 `hardware/products/<板>/hardware-map.json`是否登记且页面已链接 |
 | 测试站还是旧内容 | 合并与网站发布分开，需 developer 发新 RC |
 | 页面显示 Coming soon | 证据尚未接入；不能只删提示就宣称已验证 |
 

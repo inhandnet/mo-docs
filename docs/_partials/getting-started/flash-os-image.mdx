@@ -33,6 +33,18 @@ Please also download the corresponding <ImageDownload asset="checksums">SHA256SU
 
 </ImageReleaseProvider>
 
+**Check the signature (V1.1.3 and later).** Each release also contains `IMAGE.sha256`, a one-line SHA-256 of the image, and its OpenPGP signature `IMAGE.sha256.sig`, made with the **InHand Mo62A Firmware Release Signing Key** (Ed25519, fingerprint `C8DF F666 B62E D518 696B CCE6 E8C8 421A 061C 3C72`, valid until 2029-11-29). The signature shows that the image was published by InHand and has not been changed since. On a Linux computer with `gpgv` and `sha256sum`:
+
+1. Download [`verify-image`](https://github.com/inhandnet/Mo62A/blob/HEAD/scripts/security/verify-image) and the public key [`mo62a-release-signing-key.gpg`](https://github.com/inhandnet/Mo62A/blob/HEAD/scripts/security/mo62a-release-signing-key.gpg) from the Mo62A repository. Check that the key's fingerprint matches the one above, for example with `gpg --show-keys --with-fingerprint mo62a-release-signing-key.gpg`.
+2. Put the image, its `.sha256` and `.sha256.sig` files from the [release page](https://github.com/inhandnet/Mo62A/releases) in one directory and run:
+
+   ```bash
+   chmod +x verify-image
+   ./verify-image mo62a-release-signing-key.gpg mo62a-trixie-xfce-V1.1.3.img.xz
+   ```
+
+   Write the image only if the output contains `Good signature from "InHand Mo62A Firmware Release Signing Key"` and ends with the image name followed by `OK`.
+
 </Only>
 
 <Only board={props.board} is="mo-68a">

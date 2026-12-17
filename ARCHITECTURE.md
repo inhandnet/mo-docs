@@ -8,15 +8,19 @@ account. See the bilingual README for repository ownership and governance.
 
 `docs/` retains software chapters and category metadata. `_partials/` contains
 shared body text. `hardware/products/` and `hardware/accessories/` hold the
-hardware originals. `content/hardware-map.json` maps those originals into the
-same `/docs/` navigation. The website is pre-release, so no legacy
+hardware originals. Each product's `hardware/products/<board>/hardware-map.json`
+maps its originals into the same `/docs/` navigation; `content/hardware-map.json`
+maps the shared accessory section only. Each product also keeps its accessory
+list in `hardware/products/<board>/accessories.json`, so adding a board never
+edits a shared file. The website is pre-release, so no legacy
 `/hardware-docs/` routes or redirect stubs are kept.
 
 `hardware/training/` remains an author resource and is
 excluded from product navigation.
 
 `static/` contains media and downloadable resources. Hardware assets are
-maintained once under `hardware/` and listed in `content/hardware-map.json`;
+maintained once under `hardware/` and listed in the product's (or the shared)
+hardware map;
 developer publishes them under `/docs/` without another hand-maintained copy.
 Source and license notices move with the content.
 

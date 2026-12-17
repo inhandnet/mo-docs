@@ -112,7 +112,7 @@ A matching checksum identifies file bytes; it does not establish geometric valid
 
 讲师验收后 **Close pull request**，删除本次训练分支。不要点击Squash and merge、创建Tag或替换真实STEP文件。你自己Fork中的训练文件也可随分支一起删除，不影响上游。
 
-实际机械资料更新沿用同样流程，但文件位置改为 `hardware/products/mo62a/mechanical/`，每个字段由实际批准来源填写。新增下载需维护者在 `content/hardware-map.json` 登记assets并检查站点下载；Ready for review之后由Admin合并，需要发布时另建新Tag。不要把练习中的未记录字段直接复制到已确认规格上。
+实际机械资料更新沿用同样流程，但文件位置改为 `hardware/products/mo62a/mechanical/`，每个字段由实际批准来源填写。新增下载需维护者在 `hardware/products/mo62a/hardware-map.json` 登记 assets并检查站点下载；Ready for review之后由Admin合并，需要发布时另建新Tag。不要把练习中的未记录字段直接复制到已确认规格上。
 
 ## 讲师验收
 

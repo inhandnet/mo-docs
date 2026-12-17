@@ -13,18 +13,39 @@ import firewallService from '@site/static/downloads/security/mo-host-filter.serv
 Mo OS is a standard Debian system: accounts, passwords, `sudo` and SSH use Debian tools. Kernel-dependent features such as firewall front ends still need board-specific verification. This page covers the settings that matter for a board that is reachable over the network, starting with the account created at first boot.
 
 :::info[Tested software]
-This page was tested on **Mo62A image V1.1.0** (built 2026-08-19), with Debian 13 (Trixie) and Linux 6.12.35. Commands and defaults can differ in later releases.
+The account, password, `sudo` and SSH defaults on this page are those of **Mo62A image V1.1.3**, checked against the image source and on a V1.1.3 release candidate board in December 2026. The other procedures were tested on **V1.1.0** (built 2026-08-19), with Debian 13 (Trixie) and Linux 6.12.35.
 :::
 
 ## Accounts created at first boot
 
-The first boot reads `sysconfig.txt` from the `BOOT` partition and creates the account named there (see [Pre-configure the board](../getting-started/install-os.mdx#3-pre-configure-the-board-optional)). On the tested image this account:
+The first boot reads `sysconfig.txt` from the `BOOT` partition and creates the account named there before the network starts (see [Pre-configure the board](../getting-started/install-os.mdx#3-pre-configure-the-board)). Its password comes from `user_password` or is typed on the serial console; from V1.1.3 there is no default password. This account:
 
-- is a member of the `sudo` group;
-- can run `sudo` **without entering a password**, through the file `/etc/sudoers.d/010-USERNAME-nopasswd`;
+- is a member of the `sudo` group, and `sudo` asks for the account's password;
+- joins the hardware groups listed below, from `audio` to `i2c`, but not `docker`;
 - receives the SSH public key from `user_ssh_key`, if one was set.
 
-The `root` account stays locked unless `root_password` is set, and even then it cannot log in over SSH with a password. `root_ssh_key` installs a key for root instead. Replace the default username and password in `sysconfig.txt` before the first boot; if the board already booted with them, change the password now.
+The `root` account stays locked, and the SSH server refuses root logins. Each board creates its own SSH host keys during the first boot.
+
+:::note[Images up to V1.1.1]
+Images up to V1.1.1 shipped a public default password, let the first account run `sudo` without a password and supported `root_password` and `root_ssh_key`. On a board still running such an image, change the password and follow [Require a password for sudo](#require-a-password-for-sudo).
+:::
+
+## Password rules and lockout
+
+From V1.1.3 these rules apply to every password set with `passwd`, also by an administrator:
+
+- at least 12 characters from at least three classes: lowercase letters, uppercase letters, digits and other characters;
+- no more than three identical characters in a row;
+- no common dictionary words.
+
+Five wrong passwords for an account within 15 minutes lock password login for that account for 10 minutes. During the lock, the correct password is refused as well, both for login and for `sudo`, while login with an SSH key keeps working. The lock ends by itself; an administrator can also check and clear it:
+
+```bash
+sudo faillock --user USERNAME
+sudo faillock --user USERNAME --reset
+```
+
+The rules come from `/etc/security/pwquality.conf.d/90-mo62a.conf` and `/etc/security/faillock.conf`.
 
 ## Change your password
 
@@ -75,7 +96,7 @@ The AI demos and the TI Edge AI runtime use `/dev/mem`, DMA heaps and the C7x re
 
 ## Require a password for sudo
 
-The first-boot account runs `sudo` without a password. This is convenient on a development bench, but any process running as that user can then become root. To require the user's password again, remove the drop-in file and check the result:
+From V1.1.3, `sudo` always asks for the password. On images up to V1.1.1, the first-boot account runs `sudo` without a password. This is convenient on a development bench, but any process running as that user can then become root. To require the user's password again on such an image, remove the drop-in file and check the result:
 
 ```bash
 sudo rm /etc/sudoers.d/010-USERNAME-nopasswd
@@ -87,7 +108,7 @@ Replace `USERNAME` with the account name. `sudo -k` clears cached authentication
 
 ## Harden the SSH server
 
-Set up key login first, as described in [Remote access](./remote-access.mdx#use-ssh-keys), and confirm that it works for every account that needs remote access. Then put your settings in a drop-in file rather than editing `/etc/ssh/sshd_config`:
+From V1.1.3, `/etc/ssh/sshd_config.d/00-mo62a.conf` already sets `PermitRootLogin no`, `PermitEmptyPasswords no` and `MaxAuthTries 3`. To allow key login only, set up key login first, as described in [Remote access](./remote-access.mdx#use-ssh-keys), and confirm that it works for every account that needs remote access. Then put your settings in a drop-in file rather than editing `/etc/ssh/sshd_config`:
 
 ```bash
 sudo tee /etc/ssh/sshd_config.d/50-local.conf <<'EOF'

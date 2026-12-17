@@ -12,7 +12,7 @@ import desktopSession from '@site/static/img/getting-started/mo62a-first-boot-de
 import uartSession from '@site/static/img/getting-started/mo62a-first-boot-uart.png';
 import storageCheck from '@site/static/img/getting-started/mo62a-first-boot-storage.png';
 
-Before you begin, follow [Install the OS](./install-os.mdx) to write the image to a microSD card. To set your login details or network settings before powering on, see [Pre-configure the board](./install-os.mdx#3-pre-configure-the-board-optional).
+Before you begin, follow [Install the OS](./install-os.mdx) to write the image to a microSD card. From V1.1.3 there is no default password: set yours in `sysconfig.txt` before powering on, as described in [Pre-configure the board](./install-os.mdx#3-pre-configure-the-board), or connect the serial console to set it during the first boot.
 
 ## 1. Connect the board
 
@@ -46,7 +46,14 @@ A camera and other optional peripherals are not required for the first boot. See
 
 Connect the USB-C power supply last to start the board.
 
-On the first boot, the firmware runs initial setup: it installs bundled software packages, expands the root filesystem to use the available space on the microSD card, and processes `sysconfig.txt` if present. This can take longer than subsequent boots.
+The first boot starts with account setup, before the network is started:
+
+- If `sysconfig.txt` contains `user_password`, the board sets that password, creates its SSH host keys and restarts by itself.
+- Otherwise the serial console shows `Set password for USERNAME (12+ characters and 3 character classes).` followed by `New password:` and `Confirm password:`. Type the password twice; nothing is displayed while you type. The prompt repeats until a password is accepted, then the board restarts. SSH and the HDMI display cannot be used for this step.
+
+During account setup the serial console also prints the fingerprint of the board's new ED25519 SSH host key. Each board creates its own host keys, so the fingerprint differs from board to board.
+
+After the restart, the firmware runs initial setup: it installs bundled software packages, expands the root filesystem to use the available space on the microSD card, and processes `sysconfig.txt` if present. This can take longer than subsequent boots.
 
 Wait until the board's status LED changes from solid red to blinking green. This indicates that the system has reached its normal running state, after the first-boot setup sequence has finished. The green LED's blink rate varies with CPU activity.
 
@@ -58,18 +65,12 @@ Once the LED is blinking green, continue with your chosen login method below.
 
 ## 3. Log in
 
-Use the username and password you configured in `sysconfig.txt`. If you kept the image's default configuration, use the default login details listed in the `sysconfig.txt` template supplied with that OS release. The username `alice` in the previous page is an example, not a required account name.
+Use the username from `sysconfig.txt` (`debian` if you did not change it) and the password you set during the first boot. The username `alice` in the previous page is an example, not a required account name.
 
 Choose one of the three methods below. They all give you access to the same system; you do not need to log in through all three. Select a screenshot to open it at full size.
 
-:::note[Change the default password]
-If you are using the default account password, change it immediately after logging in:
-
-```bash
-passwd
-```
-
-Use a strong, unique password. See [Users & security settings](../mo-os/users-and-security.mdx) for more account and SSH security options.
+:::note[Failed logins]
+Five wrong passwords within 15 minutes lock password login for that account for 10 minutes; login with an SSH key keeps working. See [Users & security settings](../mo-os/users-and-security.mdx#password-rules-and-lockout) for the password rules and how an administrator can unlock an account.
 :::
 
 ### SSH
@@ -94,7 +95,7 @@ ssh YOUR_USERNAME@BOARD_IP_ADDRESS
 
 Replace `YOUR_USERNAME` and `BOARD_IP_ADDRESS` with your actual login name and board address. Enter your account password when prompted; password characters are not displayed. If you configured an SSH public key, use the matching private key on your computer.
 
-On the first connection, SSH may ask you to confirm the host key. Verify that the address and fingerprint belong to your board before accepting.
+On the first connection, SSH asks you to confirm the host key. Verify that the address and fingerprint belong to your board before accepting; if a serial console was connected during the first boot, compare the ED25519 fingerprint it showed.
 
 After authentication, a shell prompt appears. Commands entered here run on Mo62A. To confirm the terminal and identify the running software, try:
 
@@ -117,7 +118,7 @@ If the connection fails, use the message to choose the next check:
 | Could not resolve hostname | Try the board's IP address and verify its current hostname from the desktop or serial console. |
 | Connection timed out or No route to host | Check the Ethernet link, address and network connection between your computer and the board. |
 | Connection refused | Confirm the address belongs to your board, then check `systemctl status ssh` from the desktop or serial console. |
-| Permission denied | Check the username and password you configured, or the SSH key used by your computer. |
+| Permission denied | Check the username and password you set, or the SSH key used by your computer. After five wrong passwords, password login stays locked for 10 minutes. |
 
 When you have finished, type `exit` to return to your computer's terminal. This closes the SSH session without shutting down Mo62A.
 
@@ -155,7 +156,7 @@ minicom -D /dev/ttyUSB0 -b 115200 -8
 
 Replace `/dev/ttyUSB0` with your adapter's actual device path. In minicom, press **Ctrl+A**, then **O**, open **Serial port setup**, and verify that **Hardware Flow Control** and **Software Flow Control** are both **No** before returning to the terminal.
 
-Press **Enter** if the board has already booted and the terminal is blank. At `login:`, enter your configured username; at `Password:`, enter your password. Password characters are not displayed. After the shell prompt appears, run `tty` to confirm the board-side console; this image uses `/dev/ttyS2`.
+On the first boot without `user_password` in `sysconfig.txt`, the password prompt described in [Power on and wait](#2-power-on-and-wait) appears here instead of `login:`. Press **Enter** if the board has already booted and the terminal is blank. At `login:`, enter your configured username; at `Password:`, enter your password. Password characters are not displayed. After the shell prompt appears, run `tty` to confirm the board-side console; this image uses `/dev/ttyS2`.
 
 <a href={uartSession} target="_blank" rel="noopener noreferrer">
   <img src={uartSession} alt="Live Debug UART session using ttyUSB0 at 115200 baud, 8N1 and no flow control, with the board reporting ttyS2" width="1439" height="899" />

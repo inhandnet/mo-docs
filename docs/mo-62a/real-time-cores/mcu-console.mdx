@@ -11,6 +11,8 @@ import build from '@site/static/img/real-time-cores/mo62a-rt-build-console.png';
 
 The MCU console is a minimal example of your own code on the MCU R5F: a FreeRTOS task that answers text commands, and a Linux command, `mcu-console`, to type them. Use it from an SSH session or from a terminal on the Mo62A desktop.
 
+From image V1.1.3 the MCU R5F boots this firmware by default (`/lib/firmware/mo62a-mcu-console.out`). The image does not include the Linux command; install `mcu-console` as shown in [Try it without building](#try-it-without-building).
+
 ```text
 $ sudo mcu-console
 Connected to 79000000.r5f console on /dev/rpmsg5. Type 'help', or 'exit' to quit.

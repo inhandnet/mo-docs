@@ -70,6 +70,86 @@
       "bytes": 81414,
       "sha256": "097672ed769f3b6f3bcaa2ec0907d4e01ff1e3db9d58dbb62425cbaed9d9b6fd",
       "note": "Generated from the Mo 68A User manual V1.0, section 14."
+    },
+    {
+      "category": "fcc_sdoc",
+      "title": "FCC Supplier's Declaration of Conformity (Part 15, Class A)",
+      "file": "Mo68A_fcc_sdoc_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 838769,
+      "sha256": "b6de1f1709a79ab97ad960b89f0a603be274a455047c25c548669a1853e4ed11",
+      "note": "Issued by BACL (Kunshan) for InHand Networks, Inc.; report RKSA261105002-00A."
+    },
+    {
+      "category": "fcc_test_report",
+      "title": "FCC Part 15 Subpart B test report (Class A)",
+      "file": "Mo68A_fcc_test_report_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 3534935,
+      "sha256": "e14c18d504f86b69859c213fc21c069e5dd565f50746d9686d710482b59e2fe0",
+      "note": "BACL report RKSA261105002-00A, revision R1V1 (initial release)."
+    },
+    {
+      "category": "ised_attestation",
+      "title": "ICES-003 attestation of conformity (Class A)",
+      "file": "Mo68A_ised_attestation_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 523169,
+      "sha256": "210a4e5a85248a2268495a89aeb7da542873ea7036416ca74983b7e47060b10b",
+      "note": "BACL attestation AOC RKSA261105002-08."
+    },
+    {
+      "category": "ised_test_report",
+      "title": "ICES-003 Issue 7 test report (Class A)",
+      "file": "Mo68A_ised_test_report_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 3554667,
+      "sha256": "aaab8e5ed6be62156f939e0ad4e549cdad36423e4042c0e977297b0c47f9ab9e",
+      "note": "BACL report RKSA261105002-08A, revision R1V1 (initial release)."
+    },
+    {
+      "category": "ce_emc_attestation",
+      "title": "EMC attestation of conformity (EN 55032 Class A, EN 55035, EN IEC 61000-3-2, EN 61000-3-3)",
+      "file": "Mo68A_ce_emc_attestation_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 561131,
+      "sha256": "1a72d00a7917eb14259ef170df276e259d6f21be35c818f106eb317a0900be44",
+      "note": "BACL attestation AOC RKSA261105002-02. Not an EU Declaration of Conformity."
+    },
+    {
+      "category": "ce_emc_test_report",
+      "title": "EN 55032 / EN 55035 EMC test report (Class A)",
+      "file": "Mo68A_ce_emc_test_report_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 7794714,
+      "sha256": "7b8badc89bb0bf55cdb1b4f1e74040444f48d6d252cc34c8ea88dec57eee9bf4",
+      "note": "BACL report RKSA261105002-01A, revision R1V1 (initial release)."
+    },
+    {
+      "category": "ce_safety_attestation",
+      "title": "Safety attestation of conformity (EN IEC 62368-1:2024+A11:2024)",
+      "file": "Mo68A_ce_safety_attestation_V1.0-20261209.pdf",
+      "version": "V1.0",
+      "date": "2026-12-09",
+      "bytes": 651704,
+      "sha256": "c106fecbdd7f96877840cd7d87fbe9b7d71416ed8568c853dbb5edcbd4d61b00",
+      "note": "BACL attestation AOC RKSA261105002-10. Not an EU Declaration of Conformity."
+    },
+    {
+      "category": "ce_safety_test_report",
+      "title": "EN IEC 62368-1:2024+A11:2024 safety test report",
+      "file": "Mo68A_ce_safety_test_report_V1.0-20261207.pdf",
+      "version": "V1.0",
+      "date": "2026-12-07",
+      "bytes": 1839218,
+      "sha256": "41e2b8e808c18348518b80f0f1b29bfd2f55da7f03afa84336a4fb0ea4cdd270",
+      "note": "BACL report RKSA261105002-SF."
     }
   ]
 }

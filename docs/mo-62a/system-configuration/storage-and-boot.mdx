@@ -47,11 +47,15 @@ swapon --show
 
 ## What the first boot changes
 
-On the first boot, Mo OS runs `mo-62a-firstboot-install.service` once. It:
+From V1.1.3, the first power-on starts with account setup (`mo62a-enroll.service`) before the network starts. It creates the login account, sets its password from `sysconfig.txt` or the serial console, removes the password from `sysconfig.txt`, creates the SSH host keys and restarts the board. See [First boot](../getting-started/first-boot.mdx#2-power-on-and-wait).
+
+After that restart, Mo OS runs `mo-62a-firstboot-install.service` once. It:
 
 1. installs the packages bundled with the image that are not part of the base system;
 2. grows the root partition to the end of the card and expands the ext4 file system online, so a 32 GB card gives about 25 GB for `/`;
-3. processes `sysconfig.txt` from the `BOOT` partition and then removes the file. Deletion is not secure erasure of flash media; change any temporary or default password after setup.
+3. processes `sysconfig.txt` from the `BOOT` partition and then removes the file. Deletion is not secure erasure of flash media; change any temporary password after setup.
+
+On the running board the `BOOT` partition is mounted at `/boot/firmware` and readable only by root.
 
 Do not treat the appearance of the login screen as proof that every first-boot step completed. Check the service status, logs and resulting settings. The logs are `/var/log/mo-62a-firstboot-install.log` and `/var/log/mo-62a-auto-config.log`. The settings themselves are described in [sysconfig.txt reference](./sysconfig-reference.mdx).
 
