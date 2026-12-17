@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "board": "mo-68a",
-  "version": "V1.1.0",
-  "date": "2026-12-08",
-  "name": "Armbian-Mo68A_1.1.0_Mo68a_trixie_vendor_6.12.35_xfce_desktop.img.xz",
-  "bytes": 1914704612,
-  "sha256": "42f7f2d5744ce96183b67989cd0818abc4b03ab6320415712ecfd9abde035c7f",
+  "version": "V1.1.1",
+  "date": "2026-12-17",
+  "name": "Armbian-Mo68A_1.1.1_Mo68a_trixie_vendor_6.12.35_xfce_desktop.img.xz",
+  "bytes": 1916502092,
+  "sha256": "a8903a7e52b56e06e8fd6e3fc74da9e4657069becae98eb5d55b2dfd500633b1",
   "url": "https://www.inhand.com/en/resources-center/#/IndustrialDigitalization/AISingleBoardComputer/MO68A",
   "os": "Debian 13 (Trixie), XFCE",
   "source": "InHand Resource Center",
-  "checked_at": "2026-12-08",
+  "checked_at": "2026-12-17",
   "kernel": {
     "series": "6.12",
     "source": "Mo 68A Datasheet V1.1 (2026-10-26)",
     "source_url": "/docs/downloads/hardware/mo68a/Mo68A_datasheet_V1.1-20261026.pdf",
-    "scope": "Product specification; the published V1.1.0 image reports 6.12.35-vendor-k3-mo68a."
+    "scope": "Product specification; the published V1.1.1 image reports 6.12.35-vendor-k3-mo68a."
   }
 }
