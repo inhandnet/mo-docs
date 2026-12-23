@@ -158,6 +158,10 @@
     {
       "source": "hardware/products/mo68a/files/Mo68A_ce_safety_test_report_V1.0-20261207.pdf",
       "target": "downloads/hardware/mo68a/Mo68A_ce_safety_test_report_V1.0-20261207.pdf"
+    },
+    {
+      "source": "hardware/products/mo68a/files/Mo68A_user_manual_V1.0-20261223.pdf",
+      "target": "downloads/hardware/mo68a/Mo68A_user_manual_V1.0-20261223.pdf"
     }
   ]
 }
