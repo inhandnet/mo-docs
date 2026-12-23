@@ -14,6 +14,15 @@
       "sha256": "199c2ea6ca5b813831cf1dcfe02d590f1c92a037729f9011751e0e47c5cc3608"
     },
     {
+      "category": "user_manual",
+      "title": "User manual (PDF)",
+      "file": "Mo68A_user_manual_V1.0-20261223.pdf",
+      "version": "V1.0",
+      "date": "2026-12-23",
+      "bytes": 2534353,
+      "sha256": "32595def210c8d08464dda929cea7933284fec381dce2e2eecf61e8f6e4d5084"
+    },
+    {
       "category": "mechanical_drawing",
       "title": "Mechanical drawing (2D)",
       "file": "Mo68A_mechanical_drawing_V1.1-20261029.pdf",

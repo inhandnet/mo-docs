@@ -162,6 +162,10 @@
     {
       "source": "hardware/products/mo62a/files/Mo62A_2d_dxf_V1.1-20260504.zip",
       "target": "downloads/hardware/mo62a/Mo62A_2d_dxf_V1.1-20260504.zip"
+    },
+    {
+      "source": "hardware/products/mo62a/files/Mo62A_user_manual_V1.1.3-20261223.pdf",
+      "target": "downloads/hardware/mo62a/Mo62A_user_manual_V1.1.3-20261223.pdf"
     }
   ]
 }
