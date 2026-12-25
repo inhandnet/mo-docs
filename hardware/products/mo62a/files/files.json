@@ -16,11 +16,11 @@
   {
    "category": "user_manual",
    "title": "User manual (PDF)",
-   "file": "Mo62A_user_manual_V1.1.3-20261223.pdf",
+   "file": "Mo62A_user_manual_V1.1.3-20261225.pdf",
    "version": "V1.1.3",
-   "date": "2026-12-23",
-   "bytes": 16206671,
-   "sha256": "c2bac578dbeeca40aa7f3b3801e2be8c5cfc055ee400cce472a8a5ea83efe4a8"
+   "date": "2026-12-25",
+   "bytes": 16213793,
+   "sha256": "61a267ce9b8d14bdbd6213965c2d9bde0a9f45490549a6d8123513ba46401ac0"
   },
   {
    "category": "mechanical_drawing",
