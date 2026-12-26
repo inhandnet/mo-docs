@@ -1,10 +1,75 @@
 ---
-title: "FAQ \u2014 Mo 68A"
+title: "FAQ — Mo 68A"
 sidebar_label: "FAQ"
-description: "Mo 68A: common questions and fixes."
+description: "Quick answers to common Mo 68A questions, with links to the detailed pages."
 sidebar_position: 0
 ---
 
-Mo 68A: common questions and fixes.
+Quick answers to common questions about the Mo 68A. Each answer links to the page with the details.
 
-<ComingSoon />
+## The display stays black
+
+J9 is a mini DisplayPort connector and outputs DisplayPort signals only. An HDMI monitor needs an active Mini DisplayPort to HDMI cable with a conversion chip; a passive adapter does not work. If you have enabled the DSI overlay but connected no display to J24, the mini DisplayPort output is off as well. See [Display & audio](/docs/mo-68a/mo-os/display-and-audio/).
+
+## My NVMe drive or PCIe network card is not found
+
+PCIe is disabled by default. The SoC has one 4-lane SerDes, and eDP, PCIe and USB 3.0 can be enabled at most two at a time. Add one of these two overlays to `name_overlays` in `/boot/uEnv.txt` — at most one of them:
+
+- `ti/k3-j721s2-mo68a-disable-usbss-for-pcie.dtbo` — gives up USB 3.0 SuperSpeed, keeps the mini DisplayPort output.
+- `ti/k3-j721s2-mo68a-disable-edp-for-pcie.dtbo` — gives up the mini DisplayPort output, keeps USB 3.0 SuperSpeed.
+
+Save, then reboot for the change to take effect. J10 is a 16-pin FPC connector, so an NVMe drive or PCIe card also needs an adapter board. See [SerDes: eDP, PCIe and USB 3.0](/docs/mo-68a/system-configuration/serdes/).
+
+## Is there Wi-Fi or Bluetooth on the board?
+
+No, the board has no wireless. The adapters we have verified are the USB MediaTek MT7921AU (EDUP EP-AX1678) and the PCIe Intel AX210; the firmware for both is already in the image. See [Network](/docs/mo-68a/mo-os/network/) and [Supported accessories](/docs/mo-68a/accessories/supported-accessories/).
+
+## Can I connect two MIPI cameras?
+
+No, not on the current boards. On the current Mo68A-4G-DC and Mo68A-8G-DC, J24 is DSI and J25 is CSI-2; board resistors decide this, and an overlay cannot change it. Run this to see which model your board is:
+
+```bash device
+sudo onie-tlv-read
+```
+
+The second camera input can be a USB camera. See [Camera & video](/docs/mo-68a/application-development/camera-and-video/).
+
+## Inference fails as soon as I create a session: "Create state function failed. Return value:-1"
+
+There are two common causes. You did not run with `sudo` — C7x-MMA inference needs root — or the model was compiled with a different edgeai-tidl-tools version. Recompile the model with the tag listed as `TIDL_TAG` in `/etc/inhand-release`. See [Known issues & error reference](/docs/mo-68a/application-development/ai/known-issues/).
+
+## Which edgeai-tidl-tools version should I use?
+
+Run `cat /etc/inhand-release` and read `TIDL_TAG`; firmware V1.1.1 uses `11_02_17_00`. Use the same tag on your computer, set `SOC` to `J721S2`, and work on Ubuntu 22.04 with Python 3.10. See [Set up the toolchain](/docs/mo-68a/application-development/ai/toolchain/).
+
+## Is 8 TOPS delivered by two inference cores?
+
+No. The AM68A has two C7x DSPs, but only one of them has MMA, and the 8 TOPS come from that one. TIDL models run on C7x_1/MMA; the second DSP is not a second equivalent inference engine. See [Inference APIs](/docs/mo-68a/application-development/ai/inference-apis/).
+
+## Which power supply should I use?
+
+A USB Type-C adapter that delivers 5 V / 5 A. Check the current the adapter provides on its 5 V setting, not just its total wattage. See [Power & thermal](/docs/mo-68a/hardware-development/power-and-thermal/).
+
+## Do I need a fan?
+
+Yes. The specification requires active cooling, and the fan connects to J7 (5 V, 4-pin). The kernel controls the fan speed automatically. In our tests, with both DSPs and both CPU cores fully loaded, we recorded a chip temperature of 101.76 °C; the allowed ambient temperature range is 0 to 50 °C. See [Power & thermal](/docs/mo-68a/hardware-development/power-and-thermal/).
+
+## How do I log in for the first time?
+
+On first boot the serial console logs you in as root automatically and asks you to set a new password. Before that step the password is Armbian's public default, `1234`; you then create your own user. The Autoconfig profile in Armbian Imager lets you set this up before the first boot. See [First boot](/docs/mo-68a/getting-started/first-boot/) and [Serial console](/docs/mo-68a/low-level-development/serial-console/).
+
+## Is Docker installed?
+
+No. Install it with `sudo apt install docker.io`; it works without kernel changes. See [Containers](/docs/mo-68a/application-deployment/containers/).
+
+## Can I put 5 V signals on the 40-pin header?
+
+No. The signal pins are 3.3 V and do not tolerate 5 V. Pins 2 and 4 are 5 V outputs for powering an expansion board. See [40-pin HAT compatibility](/docs/mo-68a/accessories/hat-compatibility/).
+
+## Where is the system installed?
+
+The microSD card is both the boot medium and the root filesystem. The board has no eMMC. See [Storage & boot](/docs/mo-68a/system-configuration/storage-and-boot/).
+
+## What should I send when I ask for support?
+
+Send the contents of `/etc/inhand-release`, the serial boot log, and your board model and PCB version. See [Serial console](/docs/mo-68a/low-level-development/serial-console/). You can also reach us through the [contact page](/contact/).
