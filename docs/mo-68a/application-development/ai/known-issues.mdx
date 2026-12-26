@@ -1,9 +1,94 @@
 ---
 title: "Known issues & error reference"
-description: "Mo 68A: Unsupported models and common compile errors."
+description: "TIDL error reference, TI operator test coverage, and observations from Mo 68A inference testing."
 sidebar_position: 8
 ---
 
-Mo 68A: Unsupported models and common compile errors.
+This page lists the errors you may see when you compile and run TIDL models on the Mo 68A, which operators TI's test report covers, and what we saw in our own tests. Use it to find out why a model does not offload to the C7x-MMA or fails at runtime.
 
-<ComingSoon />
+:::info
+Versions covered on this page: firmware V1.1.1, TI SDK 11.01.00.03, TIDL_TAG 11_02_17_00, ONNX Runtime 1.23.0, TFLite Runtime 2.12.0. TI's AM68A operator report referenced below was produced with this TIDL version; TI published it for the SDK versions 11.01.00.03 and 11.02.00.04.
+:::
+
+## Errors you may see
+
+| What you see | What to do |
+| --- | --- |
+| `Create state function failed. Return value:-1` | Run the inference with `sudo`; C7x-MMA inference needs root. If you already did, recompile the model with the `TIDL_TAG` listed in `/etc/inhand-release`. |
+| `Network version - ..., Expected version - ...` | The model was compiled with a different version than the firmware. Recompile with the tag that matches the board firmware. |
+| `libtidl_onnxrt_EP.so: cannot open shared object file` | On your computer, in the `edgeai-tidl-tools` directory, run `source ./scripts/setup/setup_env.sh J721S2` before compiling. |
+| Model compiled for another SoC | Set `SOC` to `J721S2` when compiling. Artifacts built for J721S2 do not run on AM62A, and AM62A artifacts do not run here. |
+| Compilation ends with a memory planning failure | TI does not expect such a model to run on the device. See TI's [debugging guide](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/docs/debugging.md). |
+
+:::warning
+On-board inference requires `ti/k3-j721s2-vision-apps.dtbo` in `name_overlays` in `/boot/uEnv.txt`. The firmware ships with this overlay enabled. When you edit `name_overlays`, do not remove it.
+:::
+
+## Operators in TI's test report
+
+TI publishes operator test reports for the AM68A with this TIDL version in the edgeai-tidl-tools repository: the [8-bit report](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/test/reports/Operator_Test_Report_J721S2_AM68A_8bit.xlsx) and the [16-bit report](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/test/reports/Operator_Test_Report_J721S2_AM68A_16bit.xlsx).
+
+The numbers below are passed test cases out of total test cases on the board, 8-bit first and 16-bit second. They are case counts, not a permanent verdict on an operator. Open the report to see the shapes and attributes each case covers.
+
+| Operator | 8-bit | 16-bit |
+| --- | --- | --- |
+| Relu | 22/22 | 22/22 |
+| HardSwish | 22/22 | 22/22 |
+| Sigmoid | 22/22 | 22/22 |
+| Mish | 22/22 | 22/22 |
+| Tanh | 22/22 | 22/22 |
+| LeakyRelu | 32/32 | 32/32 |
+| Abs | 22/22 | 0/22 |
+| Acos | 22/22 | 0/22 |
+| Cosh | 22/22 | 0/22 |
+| HardSigmoid | 250/256 | 0/256 |
+| Tan | 0/22 | 8/22 |
+| Floor | 4/22 | 11/22 |
+| Round | 21/22 | 3/22 |
+| Ceil | 22/22 | 5/22 |
+| GatherElements | 58/150 | 58/150 |
+| NonZero | 11/100 | 11/100 |
+
+:::warning
+Abs, Acos, Cosh and HardSigmoid pass on the PC in 16-bit but fail every case on the board. A model that compiles and passes in PC simulation can still fail on the board. Verify on the board.
+:::
+
+## Models that are not fully offloaded
+
+TI's report never offloads these operators to TIDL (TIDL Offloads is 0): Acosh, Celu, Dropout, Identity, Pow, Selu, Sign, Softplus, Softsign. A model that contains them runs that part on the Cortex-A72 cores. It gets slower, but it does not necessarily fail.
+
+To check how much of your model was offloaded, read the ONNX Runtime output. It prints `Offloaded Nodes` and `Total Nodes`; the two numbers are equal only when every node runs on the C7x-MMA:
+
+```text
+Final number of subgraphs created are : 1, - Offloaded Nodes - 124, Total Nodes - 124
+```
+
+## Observations from our tests
+
+The observations in this section come from a test installation of TIDL 11_01_06_00, an older version than the one in the current firmware. They describe problems we ran into and how we worked around them; they are not conclusions about the current firmware.
+
+- The YOLO26n COCO ONNX file linked from TI's model card contained duplicate shape records: 559 of the 965 `value_info` entries were duplicates. The compiler misread the dimensions from them. The 16-bit model compiled only after we cleared the old `value_info`, fixed the batch size to 1, re-ran shape inference, and left the post-processing at the end of the network on the CPU; 354 of its 397 nodes went into 2 TIDL subgraphs.
+- We compared 8-bit and 16-bit PC simulation of the same YOLO26n model with 10 images and 11 reference boxes (the 11 boxes that the floating-point model found, not a human-annotated dataset). The 16-bit run matched all boxes; the 8-bit run matched 4. Check quantized results with your own images before you trust them. The sample is small and is not a precision metric.
+- Long-running camera inference programs should release their resources when they exit. In our power consumption tests, the AI programs did not exit on their own when stopped; a supervisor had to force-terminate them (exit code -9), and a check afterwards confirmed the resources were released. Handle exit signals in your program and stop the camera and the inference in order.
+
+## Collect logs before you ask for help
+
+Send us these items so we can reproduce the problem:
+
+1. Run this on the board and include the output:
+
+```bash device
+cat /etc/inhand-release
+```
+
+2. The full compile log.
+3. The `allowedNode.txt` file from the compiler's `artifacts` directory.
+4. The full runtime output of the failing run.
+
+TI's own debugging notes are in the [debugging guide](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/docs/debugging.md) and the [operators documentation](https://github.com/TexasInstruments/edgeai-tidl-tools/blob/11_02_17_00/docs/operators.md).
+
+## Related pages
+
+- [Compile your own model](/docs/mo-68a/application-development/ai/compile-your-own-model/)
+- [Set up the toolchain](/docs/mo-68a/application-development/ai/toolchain/)
+- [Inference APIs](/docs/mo-68a/application-development/ai/inference-apis/)
