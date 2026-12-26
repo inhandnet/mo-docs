@@ -1,9 +1,40 @@
 ---
 title: "Knowledge base"
-description: "Mo 68A: Solutions to support cases."
+description: "Mo 68A knowledge base: fix a dark HDMI monitor on J9 and mini DisplayPort loss after enabling the DSI overlay."
 sidebar_position: 1
 ---
 
-Mo 68A: Solutions to support cases.
+Each entry describes one problem: what you see, why it happens and how to fix it.
 
-<ComingSoon />
+## An HDMI monitor stays dark
+
+**What you see:** The board has booted and you can log in over SSH or the serial console, but the HDMI monitor connected to J9 through an adapter shows nothing.
+
+**Cause:** J9 is a mini DisplayPort. It carries a DP signal only, so a passive mini DP-to-HDMI adapter cannot drive the monitor.
+
+**Check:** Run this on the board:
+
+```bash device
+cat /sys/class/drm/card*/card*-DP-*/status
+```
+
+`connected` means the board has detected the monitor.
+
+**Fix:** Use an active mini DP-to-HDMI adapter, one with a built-in conversion chip, or connect a DisplayPort monitor with a mini DP-to-DP cable. [Display & audio](/docs/mo-68a/mo-os/display-and-audio/) covers the cable options; the 1.8 m adapter in the accessories list is tested (see [Supported accessories](/docs/mo-68a/accessories/supported-accessories/)).
+
+If the screen stays dark after you change the cable, check `name_overlays` in `/boot/uEnv.txt`. The overlay `ti/k3-j721s2-mo68a-disable-edp-for-pcie.dtbo` turns J9 off to enable PCIe. [SerDes: eDP, PCIe and USB 3.0](/docs/mo-68a/system-configuration/serdes/) explains the combinations. A DSI overlay can also blank J9; see the next entry.
+
+## The mini DisplayPort output stops after you turn on the DSI display
+
+**What you see:** You added `ti/k3-j721s2-mo68a-dsi-rpi-7inch-panel-mipi0.dtbo` to `name_overlays` in `/boot/uEnv.txt` and rebooted. Now the monitor on J9 shows nothing.
+
+**Cause:** The DSI overlay is enabled but no panel is connected to J24. The display subsystem fails to initialise, and the mini DisplayPort output stops with it.
+
+**Check:** Open `/boot/uEnv.txt` and look for that overlay on the `name_overlays` line.
+
+**Fix:** Pick one:
+
+1. Power the board off, connect the panel to J24, power on, and check the display.
+2. Log in over SSH or the [serial console](/docs/mo-68a/low-level-development/serial-console/); the monitor is not usable at this point. Edit `/boot/uEnv.txt` as root, delete the DSI overlay from the `name_overlays` line, and keep the other overlays, especially `ti/k3-j721s2-vision-apps.dtbo`. Save the file, run `sync`, and reboot.
+
+[Device tree overlays](/docs/mo-68a/system-configuration/device-tree-overlays/) covers how to edit `name_overlays`. [Display & audio](/docs/mo-68a/mo-os/display-and-audio/) describes the DSI panel setup and the J9 behaviour.

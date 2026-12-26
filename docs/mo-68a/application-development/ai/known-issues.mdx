@@ -63,6 +63,45 @@ To check how much of your model was offloaded, read the ONNX Runtime output. It 
 Final number of subgraphs created are : 1, - Offloaded Nodes - 124, Total Nodes - 124
 ```
 
+## YOLO26n on Mo 68A
+
+Mo 68A runs YOLO26n. We ran it in our exhibition demo in November 2026.
+
+Conditions of the run:
+
+| Item | Setup |
+| --- | --- |
+| Model | Fine-tuned YOLO26n, 3 classes, 640 × 640 input, 16-bit |
+| TIDL version | 11_01_06_00 |
+| Program | C++, two USB cameras at 640 × 360 and 30 fps each, output on a DisplayPort monitor |
+| Offload | 352 of 409 nodes on the C7x-MMA in 1 TIDL subgraph; the rest (detection-head post-processing) on the Cortex-A72 |
+
+Results, measured on a Mo 68A board:
+
+| Metric | Result |
+| --- | --- |
+| Single inference, median | 34.2 ms (40 runs on a fixed image, first 5 discarded) |
+| Analysis rate, per camera | 11.5 fps |
+| Analysis rate, both cameras | 23.1 fps |
+| Display rate | 29.6 fps |
+| CPU usage, median | 76% |
+| Length of the run | 58 min 44 s |
+
+Limits of this run:
+
+- Each camera had 3 display gaps of 250 ms or longer; the longest was about 1 s.
+- This is a record of one demo. It is not a long-term stability or detection-accuracy conclusion.
+- The current firmware V1.1.1 ships TIDL 11_02_17_00. We have not retested on it; recompile the model with that tag.
+- Check the model's license terms before you use it in a product.
+
+### Compile YOLO26n
+
+Both points come from PC simulation on TIDL 11_01_06_00.
+
+The YOLO26n COCO ONNX file linked from TI's model card contains duplicate shape records: 559 of the 965 `value_info` entries are duplicates, and the compiler reads the dimensions wrong. Clear the stale `value_info` entries, fix the batch size to 1, run shape inference again, and keep the post-processing at the end of the network on the CPU. The 16-bit model then compiles, with 354 of 397 nodes in 2 TIDL subgraphs.
+
+Compare the outputs before you trust a compiled model. On the same 10 images, the float model found 11 boxes; the 16-bit simulation matched all 11, and the 8-bit simulation matched only 4. Use 16-bit, and check the results on your own images. The sample is small and is not an accuracy benchmark.
+
 ## Release resources when your program exits
 
 Long-running camera inference programs should release their resources when they exit. In our power consumption tests, the AI programs did not exit on their own when stopped; a supervisor had to force-terminate them (exit code -9), and a check afterwards confirmed the resources were released. Handle exit signals in your program and stop the camera and the inference in order.
