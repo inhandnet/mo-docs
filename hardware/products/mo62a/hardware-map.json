@@ -136,36 +136,36 @@
       "target": "downloads/hardware/mo62a/Mo62A_datasheet_V1.5-20261026.pdf"
     },
     {
-      "source": "hardware/products/mo62a/files/Mo62A_mechanical_drawing_V1.0-20260409.pdf",
-      "target": "downloads/hardware/mo62a/Mo62A_mechanical_drawing_V1.0-20260409.pdf"
-    },
-    {
-      "source": "hardware/products/mo62a/files/Mo62A_3d_model_V1.1-20261030.stp.zip",
-      "target": "downloads/hardware/mo62a/Mo62A_3d_model_V1.1-20261030.stp.zip"
-    },
-    {
       "source": "hardware/products/mo62a/files/Mo62A_schematic_V1.1-20260504.pdf",
       "target": "downloads/hardware/mo62a/Mo62A_schematic_V1.1-20260504.pdf"
-    },
-    {
-      "source": "hardware/products/mo62a/files/Mo62A_component_placement_V1.1-20260504.pdf",
-      "target": "downloads/hardware/mo62a/Mo62A_component_placement_V1.1-20260504.pdf"
     },
     {
       "source": "hardware/products/mo62a/files/Mo62A_pinout_V1.1-20261028.pdf",
       "target": "downloads/hardware/mo62a/Mo62A_pinout_V1.1-20261028.pdf"
     },
     {
-      "source": "hardware/products/mo62a/files/SHA256SUMS.txt",
-      "target": "downloads/hardware/mo62a/SHA256SUMS.txt"
+      "source": "hardware/products/mo62a/files/Mo62A_mechanical_drawing_V1.0-20260409.pdf",
+      "target": "downloads/hardware/mo62a/Mo62A_mechanical_drawing_V1.0-20260409.pdf"
     },
     {
       "source": "hardware/products/mo62a/files/Mo62A_2d_dxf_V1.1-20260504.zip",
       "target": "downloads/hardware/mo62a/Mo62A_2d_dxf_V1.1-20260504.zip"
     },
     {
-      "source": "hardware/products/mo62a/files/Mo62A_user_manual_V1.1.3-20261225.pdf",
-      "target": "downloads/hardware/mo62a/Mo62A_user_manual_V1.1.3-20261225.pdf"
+      "source": "hardware/products/mo62a/files/Mo62A_3d_model_V1.1-20261030.stp.zip",
+      "target": "downloads/hardware/mo62a/Mo62A_3d_model_V1.1-20261030.stp.zip"
+    },
+    {
+      "source": "hardware/products/mo62a/files/Mo62A_component_placement_V1.1-20260504.pdf",
+      "target": "downloads/hardware/mo62a/Mo62A_component_placement_V1.1-20260504.pdf"
+    },
+    {
+      "source": "hardware/products/mo62a/files/Mo62A_user_manual_V1.1.3-20261226.pdf",
+      "target": "downloads/hardware/mo62a/Mo62A_user_manual_V1.1.3-20261226.pdf"
+    },
+    {
+      "source": "hardware/products/mo62a/files/SHA256SUMS.txt",
+      "target": "downloads/hardware/mo62a/SHA256SUMS.txt"
     }
   ]
 }
