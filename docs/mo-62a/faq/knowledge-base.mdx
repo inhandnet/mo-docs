@@ -1,9 +1,44 @@
 ---
 title: "Knowledge base"
-description: "Mo 62A: Solutions to support cases."
+description: "Fixes for a board that wakes from sleep too early and for telling a watchdog reset apart from other restarts."
 sidebar_position: 1
 ---
 
-Solutions to support cases, written up by the R&D team.
+Each entry describes one problem: what you see, why it happens and how to fix it.
 
-<ComingSoon />
+## The board wakes up right after it goes to sleep
+
+**Applies to:** Images from V1.1.3 onwards.
+
+**What you see:** After `sudo rtcwake -d rtc0 -m mem -s 60`, the command returns long before the set time.
+
+**Cause:** USB keyboards, mice and the USB controllers are wake-up sources by default. A key press or mouse movement ends the sleep early. We saw this in Deep Sleep tests on development kernels: a board with a USB keyboard attached was woken by USB as soon as it went to sleep, and it no longer happened after the USB wake-up sources were disabled. Released images use suspend-to-idle; waking them from a USB device has not been tested separately.
+
+**Check:** Compare the interrupt that ended the last sleep with the RTC interrupt:
+
+```bash device
+cat /sys/power/pm_wakeup_irq
+grep pcf85363 /proc/interrupts
+```
+
+If the number from the first command matches the number in the first column of the second command's output, the RTC alarm woke the board. If the numbers differ, another device woke it.
+
+**Fix:** Disable the USB wake-up sources as described in [Keep other devices from waking the board](/docs/mo-62a/system-configuration/sleep-and-wake/#keep-other-devices-from-waking-the-board) on the Sleep, wake-up & watchdog page. The setting lasts until the next boot, so apply it again after every boot.
+
+## The board restarted by itself: was it the watchdog?
+
+**Applies to:** Images from V1.1.3 onwards. From this version the PMIC watchdog is enabled by default.
+
+**What you see:** The board restarted by itself. It did not lose power and no reboot command was run.
+
+**Cause:** If systemd does not respond for 60 seconds, the PMIC resets the board. This means the whole system was stuck. As long as systemd is still responding, a single stuck program does not trigger the watchdog. The watchdog is paused while the board sleeps, so sleeping for a long time does not cause a reset.
+
+**Check:** After the restart, run:
+
+```bash device
+sudo dmesg | grep tps6594-qa-wdt
+```
+
+If the output contains `previous reset was caused by the PMIC watchdog`, the watchdog reset the board. If the line is missing, the watchdog was not the cause.
+
+**Fix:** Connect the [serial console](/docs/mo-62a/low-level-development/serial-console/) and record the last output before the restart to find where the system got stuck. While debugging, you can turn the watchdog off so the board stays in the stuck state instead of resetting; see the [PMIC watchdog](/docs/mo-62a/system-configuration/sleep-and-wake/#pmic-watchdog) section on the Sleep, wake-up & watchdog page. Turn the watchdog back on after debugging. If you need our help, send us the logs through the [contact page](/contact/).
