@@ -29,14 +29,19 @@ test('model workflow keeps architecture, training, compilation and application b
   }
 });
 
-test('first-release public content excludes deferred model research', async () => {
+test('public content excludes model research that a product cannot run', async () => {
+  // Mo 68A runs YOLO26, so its own pages may describe it. Mo 62A does not, and
+  // its research figures stay out of every page.
+  const allowed = /^(?:docs\/mo-68a|hardware\/products\/mo68a)\//;
   async function inspect(directory) {
     for (const entry of await readdir(new URL('../' + directory, import.meta.url), {withFileTypes: true})) {
       const file = directory + '/' + entry.name;
-      assert.doesNotMatch(file, /yolo[\s_-]?v?26/i, file);
+      if (!allowed.test(file)) assert.doesNotMatch(file, /yolo[\s_-]?v?26/i, file);
       if (entry.isDirectory()) await inspect(file);
       else if (/\.(mdx?|json|[cm]?js|tsx?|jsx|svg|txt|css|xml|ya?ml|py)$/i.test(entry.name)) {
-        assert.doesNotMatch(await read(file), /yolo[\s_-]?v?26|273\/273|265\/265|87 intermediate activations/i, file);
+        const text = await read(file);
+        assert.doesNotMatch(text, /273\/273|265\/265|87 intermediate activations/i, file);
+        if (!allowed.test(file)) assert.doesNotMatch(text, /yolo[\s_-]?v?26/i, file);
       }
     }
   }
