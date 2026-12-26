@@ -14,34 +14,6 @@
    "sha256": "147212ddbb59316652f1a8b4e91a6ab0f3b1f5fbdb0d29abaeee81594a914554"
   },
   {
-   "category": "user_manual",
-   "title": "User manual (PDF)",
-   "file": "Mo62A_user_manual_V1.1.3-20261225.pdf",
-   "version": "V1.1.3",
-   "date": "2026-12-25",
-   "bytes": 16213793,
-   "sha256": "61a267ce9b8d14bdbd6213965c2d9bde0a9f45490549a6d8123513ba46401ac0"
-  },
-  {
-   "category": "mechanical_drawing",
-   "title": "Mechanical drawing (2D)",
-   "file": "Mo62A_mechanical_drawing_V1.0-20260409.pdf",
-   "version": "V1.0",
-   "date": "2026-04-09",
-   "bytes": 420115,
-   "sha256": "846d2302ef38344dca71f4ae9a7ea9c9d05484eaf653cd8fa3778b49f1d52614"
-  },
-  {
-   "category": "3d_model",
-   "title": "3D model (STEP)",
-   "file": "Mo62A_3d_model_V1.1-20261030.stp.zip",
-   "version": "V1.1",
-   "date": "2026-10-30",
-   "bytes": 25309931,
-   "sha256": "5fe7bb8560e19ca0a1355081c1da23fd7113d2d9be83146149664fa2609439c7",
-   "note": "ZIP containing Mo_62A_P_MB_V11.stp (165,752,752 bytes); supplied V1.1 assembly model, STEP content unchanged."
-  },
-  {
    "category": "schematic",
    "title": "Schematics",
    "file": "Mo62A_schematic_V1.1-20260504.pdf",
@@ -51,13 +23,23 @@
    "sha256": "2b5d05f8c3396c443a578de1ca59c88c4f6ee1a69735ace0ec988992d5518b4c"
   },
   {
-   "category": "component_placement",
-   "title": "Component placement",
-   "file": "Mo62A_component_placement_V1.1-20260504.pdf",
+   "category": "pinout",
+   "title": "40-pin header pinout",
+   "file": "Mo62A_pinout_V1.1-20261028.pdf",
    "version": "V1.1",
-   "date": "2026-05-04",
-   "bytes": 256730,
-   "sha256": "d72f4b2dc3a262f4b4997246a1583e1fe121ebef47e4da115ba4eff19bf4eceb"
+   "date": "2026-10-28",
+   "bytes": 79488,
+   "sha256": "6a92b108a9467d5904850ddce67d9dc01440f10474f26d42728dfc79cc06781d",
+   "note": "Generated from the Mo 62A hardware interfaces guide and schematic V1.1 sheet 17."
+  },
+  {
+   "category": "mechanical_drawing",
+   "title": "Mechanical drawing (2D)",
+   "file": "Mo62A_mechanical_drawing_V1.0-20260409.pdf",
+   "version": "V1.0",
+   "date": "2026-04-09",
+   "bytes": 420115,
+   "sha256": "846d2302ef38344dca71f4ae9a7ea9c9d05484eaf653cd8fa3778b49f1d52614"
   },
   {
    "category": "2d_dxf",
@@ -70,14 +52,32 @@
    "note": "Top and bottom PCB layout in millimetres (DXF R12): board outline, pads, silkscreen, reference designators and drill holes."
   },
   {
-   "category": "pinout",
-   "title": "40-pin header pinout",
-   "file": "Mo62A_pinout_V1.1-20261028.pdf",
+   "category": "3d_model",
+   "title": "3D model (STEP)",
+   "file": "Mo62A_3d_model_V1.1-20261030.stp.zip",
    "version": "V1.1",
-   "date": "2026-10-28",
-   "bytes": 79488,
-   "sha256": "6a92b108a9467d5904850ddce67d9dc01440f10474f26d42728dfc79cc06781d",
-   "note": "Generated from the Mo 62A hardware interfaces guide and schematic V1.1 sheet 17."
+   "date": "2026-10-30",
+   "bytes": 25309931,
+   "sha256": "5fe7bb8560e19ca0a1355081c1da23fd7113d2d9be83146149664fa2609439c7",
+   "note": "ZIP containing Mo_62A_P_MB_V11.stp (165,752,752 bytes); supplied V1.1 assembly model, STEP content unchanged."
+  },
+  {
+   "category": "component_placement",
+   "title": "Component placement",
+   "file": "Mo62A_component_placement_V1.1-20260504.pdf",
+   "version": "V1.1",
+   "date": "2026-05-04",
+   "bytes": 256730,
+   "sha256": "d72f4b2dc3a262f4b4997246a1583e1fe121ebef47e4da115ba4eff19bf4eceb"
+  },
+  {
+   "category": "user_manual",
+   "title": "User manual (PDF)",
+   "file": "Mo62A_user_manual_V1.1.3-20261226.pdf",
+   "version": "V1.1.3",
+   "date": "2026-12-26",
+   "bytes": 16280468,
+   "sha256": "c54956ca72006828341e58ac55ef366ad316dff5ca4616a29d4a6e8d35de6bd5"
   }
  ]
 }
