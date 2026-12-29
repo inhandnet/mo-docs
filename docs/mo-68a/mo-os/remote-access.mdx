@@ -16,10 +16,12 @@ Read the address on the board:
 ip addr show
 ```
 
-Then connect with the account you created for the board:
+Then set both variables on your computer and connect. `BOARD_USER` is the
+account you created for the board; `BOARD_IP` is the address `ip addr show`
+reported. The checks in the command stop it while either variable is empty:
 
 ```bash
-ssh <username>@<board-ip>
+ssh "${BOARD_USER:?Set BOARD_USER}@${BOARD_IP:?Set BOARD_IP}"
 ```
 
 ## Key authentication
@@ -28,8 +30,14 @@ Passwords over SSH are worth replacing with a key, especially on a board that
 sits on a shared network. From your computer:
 
 ```bash
-ssh-keygen -t ed25519                      # if you have no key yet
-ssh-copy-id <username>@<board-ip>
+ssh-keygen -t ed25519
+```
+
+Skip this if you already have a key. Copy it to the board with the same two
+variables, the same way as above:
+
+```bash
+ssh-copy-id "${BOARD_USER:?Set BOARD_USER}@${BOARD_IP:?Set BOARD_IP}"
 ```
 
 Confirm the key works before you turn passwords off. Then, on the board:

@@ -4,7 +4,7 @@ description: "Mo 68A hardware specifications, configuration, measured workflows 
 sidebar_position: 1
 ---
 
-The Mo 68A is built on the **TI AM68A** vision processor: two Arm Cortex-A72 cores at 2.0 GHz and two C7x DSPs and one Matrix Multiply Accelerator (MMA), TI's deep-learning accelerator, for **8 TOPS** of AI inference. It adds a second camera input, 4K60 video encode / decode, USB 3.0 and PCIe 3.0, on the same 85 × 56 mm footprint as the Mo 62A.
+The Mo 68A is built on the **TI TDA4VE88** SoC: two Arm Cortex-A72 cores at 2.0 GHz and two C7x DSPs, one of them paired with a Matrix Multiply Accelerator (MMA), for a combined peak of **8 TOPS** of AI inference. The board provides 4K60 video encode / decode, mini DisplayPort and USB 3.0, on the same 85 × 56 mm footprint as the Mo 62A.
 
 [![Mo 68A board — component-side top view](/img/boards/mo-68a.png)](/img/boards/mo-68a.png)
 
@@ -14,17 +14,17 @@ The Mo 68A is built on the **TI AM68A** vision processor: two Arm Cortex-A72 cor
 
 | Parameter | Specification |
 |---|---|
-| Processor | TI AM68A, 2 × Arm Cortex-A72 @ 2.0 GHz |
-| AI accelerator | 2 × C7x DSP + MMA, 8 TOPS |
-| ISP / vision | On-chip ISP + VPAC (RGB-IR, WDR, LDC) + DMPAC |
+| Processor | TI TDA4VE88, 2 × Arm Cortex-A72 @ 2.0 GHz |
+| AI accelerator | 2 × C7x DSP, one paired with MMA; 8 TOPS combined peak |
+| ISP / vision | On-chip ISP + VPAC (RGB-IR, WDR, LDC) |
 | Video | 4K60 video codec |
 | Memory | LPDDR4, 4 / 8 GB (8 GB default); models Mo68A-4G-DC / Mo68A-8G-DC |
 | Storage | microSD card |
 | Ethernet | 1 × Gigabit Ethernet |
 | USB | 4 × USB 3.0 Type-A |
-| PCIe | 1 × PCIe 3.0 |
-| Display | 1 × mini DisplayPort; up to 2 × 4-lane MIPI DSI |
-| Camera | Up to 2 × 4-lane MIPI CSI-2 |
+| PCIe | 1 × PCIe 3.0, disabled by default |
+| Display | mini DisplayPort; MIPI0 DSI on -DC variants (J24) |
+| Camera | MIPI1 CSI-2 on -DC variants (J25); other modes depend on hardware |
 | Audio | I²S via 40-pin header |
 | Expansion | 40-pin header: GPIO / I²C / I²S / SPI / UART / PCM, 3.3 V logic; check pinout and software support |
 | Debug | 1 × TTL UART console |
@@ -45,7 +45,7 @@ The Mo 68A is built on the **TI AM68A** vision processor: two Arm Cortex-A72 cor
 |---|---|
 | Power input | USB Type-C, 5 V / 5 A |
 | Power consumption | 25 W maximum rating (not measured workload power) |
-| Cooling | Active cooling required; 4-pin fan connector |
+| Cooling | Active cooling required; 4-pin fan connector; fan included depending on order |
 | Dimensions / weight | 85 × 56 mm, 53 g |
 | Operating temperature | 0 – 50 °C |
 | Storage temperature | -20 – 70 °C |
@@ -63,9 +63,11 @@ Specifications follow [Mo 68A Datasheet V1.1](/downloads/hardware/mo68a/Mo68A_da
 
 ## Design reference and validation scope {#configuration-and-measured-behavior}
 
-The currently listed **Mo68A-4G-DC** and **Mo68A-8G-DC** variants configure **MIPI0 as DSI** and **MIPI1 as CSI**. The maximum interface capabilities above do not mean two CSI cameras and two DSI displays are available simultaneously. Schematic V1.1 uses resistor population to select the MIPI routing; a software overlay cannot change an unconnected hardware path.
+The currently listed **Mo68A-4G-DC** and **Mo68A-8G-DC** variants wire **J24 to MIPI0 as a DSI display** and **J25 to MIPI1 as a CSI-2 camera**. Schematic V1.1 selects this routing with resistor population; a software overlay cannot switch DSI and CSI. These variants therefore offer one CSI-2 camera input, not two.
 
-The AM68A includes one C7x/MMA inference path plus a second C7x DSP. In the [power and thermal measurements](../power-and-thermal/), two camera inference streams shared the first path. A separate convolution workload exercised the second DSP. These observations do not establish maximum AI throughput.
+PCIe 3.0 is disabled by default. The default configuration is mini DisplayPort plus four USB 3.0 ports. Enabling PCIe requires giving up miniDP or running USB at 2.0 speed; see [Hardware interfaces](../hardware-interfaces/).
+
+The SoC includes one C7x/MMA inference path plus a second C7x DSP. In the [power and thermal measurements](../power-and-thermal/), two camera inference streams shared the first path. A separate convolution workload exercised the second DSP. These observations do not establish maximum AI throughput.
 
 The security entries are published product capabilities. Customer-key provisioning and enforcement of authenticated boot have not been validated for this documentation. The public Debian image is linked on [Software](/software#mo-68a-images); the power-test installation separately reported 1.0.2.
 

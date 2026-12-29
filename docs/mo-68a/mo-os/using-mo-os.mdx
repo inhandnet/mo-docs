@@ -17,7 +17,7 @@ cat /etc/inhand-release   # model, firmware version and TIDL tag
 
 `/etc/inhand-release` is the one to quote in a support request: it names the
 model, the firmware version and the TIDL tag the image was built with.
-[Version map](../resource-download/version-map.mdx) covers the full set,
+[Version map](/docs/mo-68a/resource-download/version-map/) covers the full set,
 including the bootloader and Armbian releases.
 
 ## Check the system
@@ -39,21 +39,64 @@ The temperature reads in thousandths of a degree — `45000` is 45 °C.
 installed as a graphical front end to the same package database: **Applications →
 System → Synaptic Package Manager**, or `synaptic-pkexec` from a terminal.
 
-```bash
-sudo apt update              # refresh the index first
-sudo apt install <package>
-sudo apt remove <package>    # purge instead of remove to drop config files too
-sudo apt autoremove          # drop dependencies nothing needs any more
-sudo apt upgrade             # upgrade everything installed
+Each example below is its own block. Set the variable, run the block, and read
+the result before you move on. A `${VARIABLE:?…}` check in the command itself
+stops it while the variable is empty:
 
-apt search <keyword>
-apt show <package>
+Refresh the index before you install or upgrade:
+
+```bash
+sudo apt update
+```
+
+Search the index for a keyword:
+
+```bash
+apt search "${KEYWORD:?Set KEYWORD}"
+```
+
+Show one package:
+
+```bash
+apt show "${PACKAGE:?Set PACKAGE}"
+```
+
+Install a package:
+
+```bash
+sudo apt install "${PACKAGE:?Set PACKAGE}"
+```
+
+Remove a package. Use `purge` instead of `remove` to drop its configuration
+files too:
+
+```bash
+sudo apt remove "${PACKAGE:?Set PACKAGE}"
+```
+
+Drop dependencies nothing needs any more:
+
+```bash
+sudo apt autoremove
+```
+
+Upgrade everything installed:
+
+```bash
+sudo apt upgrade
 ```
 
 ## Change the defaults
 
+Set a new hostname:
+
 ```bash
-sudo hostnamectl set-hostname <hostname>
-sudo dpkg-reconfigure tzdata     # timezone
-sudo dpkg-reconfigure locales    # locale
+sudo hostnamectl set-hostname "${NEW_HOSTNAME:?Set NEW_HOSTNAME}"
+```
+
+Timezone and locale:
+
+```bash
+sudo dpkg-reconfigure tzdata
+sudo dpkg-reconfigure locales
 ```

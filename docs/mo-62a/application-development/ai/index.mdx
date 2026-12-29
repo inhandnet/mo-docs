@@ -1,14 +1,17 @@
 ---
-title: "AI development \u2014 Mo 62A"
+title: "AI development — Mo 62A"
 sidebar_label: "AI development"
 description: "Mo 62A: compile, deploy and benchmark AI models on the C7x accelerator."
 sidebar_position: 0
 ---
 
-
 Build a complete model-to-application workflow on Mo62A: install a fixed x86 toolchain, download a new TI YOLOX-tiny-lite model, calibrate/compile it, compare host and board outputs, then run a warehouse zone-occupancy application with JSON/CSV events and a recorded result video.
 
 The [three-part walkthrough starts here](./toolchain.mdx). It includes downloadable source and licensed inputs, actual compilation/target screenshots and repeated full-video results. This model is not included in the tested image's demo inventory. Its existing person class needs no activation replacement or retraining; new classes require their own training and validation.
+
+## Compatibility with Mo 62A V1.1.3
+
+The 11 pre-compiled models in mo-models V1.0.3 have C7x inference records on the rc6 image of Mo OS V1.1.3. The models used in the tutorials are listed separately and are not part of that count; no additional models are claimed as compatible. What ships and what was validated in V1.1.3 is tracked on the [Application deployment](/docs/mo-62a/application-deployment/) section home.
 
 The example is an illustrative offline application, not a safety-certified system or a customer case study. This section distinguishes TI's AM62A documentation, version-specific E2E guidance and local Mo62A results. Concept diagrams are not measured traces. TVM, LLMs and arbitrary custom-model exports remain explicitly unvalidated.
 

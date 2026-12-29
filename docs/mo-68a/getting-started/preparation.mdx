@@ -27,14 +27,17 @@ Either way, SSH is enabled by default once the board is on the network.
 | microSD card | 16 GB or larger, Class 10 / UHS-I | Both |
 | microSD card reader | USB 3.0 recommended | Both |
 | USB-C power adapter | 5 V / 5 A | Both |
-| PWM fan | 5 V, 4-pin, with TACH feedback | Both |
+| PWM fan | 5 V, 4-pin, with TACH feedback; plugs into header J7 | Both |
 | Ethernet cable | RJ45 | Both |
 | Monitor and cable | See [Display options](#display-options) | Desktop |
 | USB keyboard and mouse | — | Desktop |
 | USB-to-UART adapter | 3.3 V logic | Headless; optional for debug |
 
 :::warning
-Mo 68A requires active cooling — run it with the fan fitted, every time.
+Mo 68A requires active cooling — run it with the fan fitted, every time. The
+fan plugs into **J7**, the 4-pin fan header (5 V / PWM / GND / TACH). Whether
+a fan is included depends on your order, so check before you power the board
+on.
 :::
 
 ## Display options
@@ -98,7 +101,7 @@ breakout board.
 | Wi-Fi 6E card | M.2 2230 A+E key, such as Intel AX210, plus two antennas | Wireless networking over PCIe |
 
 PCIe is off by default, and turning it on means giving up Mini DisplayPort or
-USB 3.0. [SerDes](../system-configuration/serdes.mdx) covers the three
+USB 3.0. [SerDes](/docs/mo-68a/system-configuration/serdes/) covers the three
 combinations and how to switch between them.
 
 [Accessories](/docs/mo-68a/accessories) lists the part InHand tested for each item

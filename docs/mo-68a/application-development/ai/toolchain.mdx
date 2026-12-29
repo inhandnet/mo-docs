@@ -7,7 +7,7 @@ sidebar_position: 3
 You compile models on an x86 PC and run inference on Mo 68A. This page covers
 installing the model compiler, `edgeai-tidl-tools`, on that PC. It runs once,
 and leaves a working tree at `~/edgeai-tidl-tools/` ready to compile models.
-[Compile your own model](./compile-your-own-model.mdx) is the next step.
+[Compile your own model](/docs/mo-68a/application-development/ai/compile-your-own-model/) is the next step.
 
 ## Host requirements
 
@@ -30,23 +30,17 @@ sudo apt install -y libyaml-cpp-dev libglib2.0-dev python-setuptools \
 
 ## Clone edgeai-tidl-tools at the matching tag
 
-Read `TIDL_TAG` off Mo 68A:
+On Mo 68A, run `cat /etc/inhand-release` to read the tag for your image. On
+the PC, set `TIDL_TAG` to that tag in your shell, then clone and check out
+`edgeai-tidl-tools` at that tag. The check stops the clone while the variable
+is empty. [Version map](/docs/mo-68a/resource-download/version-map/) covers that
+tag and the other versions an image carries.
 
 ```bash
-cat /etc/inhand-release
+git clone --branch "${TIDL_TAG:?Set TIDL_TAG first}" https://github.com/TexasInstruments/edgeai-tidl-tools.git "$HOME/edgeai-tidl-tools"
 ```
 
-[Version map](../../resource-download/version-map.mdx) covers that tag and the
-other versions an image carries.
-
-Then clone on the PC, checking out the tag your board reported:
-
-```bash
-cd ~
-git clone https://github.com/TexasInstruments/edgeai-tidl-tools.git
-cd edgeai-tidl-tools
-git checkout <TIDL_TAG>
-```
+Run the commands in the following sections from `~/edgeai-tidl-tools`.
 
 ## Create and activate a Python 3.10 virtualenv
 

@@ -53,8 +53,7 @@ and locale based on your location, and the board has an address ready for
 [Connect over SSH](#5-connect-over-ssh).
 
 If you connected the adapter, open the serial terminal before power too, or the
-early boot log is gone by the time the port opens; see
-[Serial console](../low-level-development/serial-console.mdx) for the settings.
+early boot log is gone by the time the port opens; see [Serial console](/docs/mo-68a/low-level-development/serial-console/) for the settings.
 
 ## 3. Power on
 
@@ -103,11 +102,13 @@ ip addr show
 Then from your computer:
 
 ```bash
-ssh <username>@<board-ip>
+ssh "${BOARD_USER:?Set BOARD_USER}@${BOARD_IP:?Set BOARD_IP}"
 ```
 
-Use the account from the setup or from the first-boot profile; `<board-ip>` is
-the address from the previous step.
+Set both variables on your computer first: `BOARD_USER` is the account from
+the setup or from the first-boot profile, and `BOARD_IP` is the address from
+the previous step. If either variable is unset, the command stops and names the
+variable you still have to set.
 
 ## 6. Check the system
 
@@ -122,4 +123,4 @@ timedatectl status        # time and timezone
 ```
 
 With the board up, continue at
-[Run your first NPU demo](./first-npu-demo.mdx).
+[Run your first NPU demo](/docs/mo-68a/getting-started/first-npu-demo/).

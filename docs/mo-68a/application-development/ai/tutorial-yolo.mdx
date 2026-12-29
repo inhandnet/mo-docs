@@ -130,10 +130,11 @@ follow anyone between frames. So one interval can cover different people, and
 
 ## 5. Retrieve and inspect the results
 
-The results stay on the board. On your PC, copy them over:
+The results stay on the board. On your PC, set `BOARD_USER` and `BOARD_IP` to
+your board's login name and address, then copy them over:
 
 ```bash
-scp -r <username>@<board-ip>:~/mo-examples/products/mo68a/ai/zone-demo/results .
+scp -r "${BOARD_USER:?Set BOARD_USER}@${BOARD_IP:?Set BOARD_IP}":~/mo-examples/products/mo68a/ai/zone-demo/results .
 ```
 
 `annotated.avi` is MJPEG: open it in a desktop player. The recording below is

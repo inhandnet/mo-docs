@@ -1,11 +1,28 @@
 ---
-title: "Application deployment \u2014 Mo 62A"
+title: "Application deployment — Mo 62A"
 sidebar_label: "Application deployment"
 description: "Mo 62A: Deploy containers and ready-made applications."
 sidebar_position: 0
 ---
 
+This section explains how to deploy applications on the Mo 62A: run Docker containers, install partner applications, and check what has been tested on the board.
 
-Deploy containers and ready-made applications.
+## Release package, source code and measured results
+
+The [Mo 62A V1.1.3 release](https://github.com/inhandnet/Mo62A/releases/tag/V1.1.3) publishes two manifests that distinguish what ships, what is available as source, and what was actually measured:
+
+The measured checks were run on the V1.1.3-rc6 image, and on the rc6 root filesystem combined with a locally compiled kernel carrying the same patches.
+
+| Scope | Status |
+|---|---|
+| Release package (`release.json`) | Shipped with the V1.1.3 release |
+| Source code (mo-examples V1.0.2) | 8 examples available as source; they are not all covered by the V1.1.3 checks |
+| Measured checks (`validation.json`) | 33 checks: 28 passed, 5 skipped. Image-flash (writing an image to a microSD card and booting from it) is skipped; image-static passed |
+
+:::note
+Source availability is not a test result. The measured results in `validation.json` include the MCU console firmware start and stop checks.
+:::
+
+For the tested software paths behind these results, see the [Works with Mo62A](/docs/mo-62a/application-deployment/works-with-mo62a/) page.
 
 <DocCardList />

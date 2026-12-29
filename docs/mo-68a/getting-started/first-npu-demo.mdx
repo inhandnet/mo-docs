@@ -10,8 +10,8 @@ accelerator works end to end before you put your own model on it.
 
 Compile the models on an x86 PC first, then transfer them and their compiled
 model artifacts to Mo 68A for on-device inference.
-[Set up the toolchain](../application-development/ai/toolchain.mdx) and
-[Compile your own model](../application-development/ai/compile-your-own-model.mdx)
+[Set up the toolchain](/docs/mo-68a/application-development/ai/toolchain/) and
+[Compile your own model](/docs/mo-68a/application-development/ai/compile-your-own-model/)
 cover those steps.
 
 ## 1. Clone edgeai-tidl-tools on Mo 68A
@@ -21,11 +21,13 @@ repository. Read `TIDL_TAG` off Mo 68A and check out that tag:
 
 ```bash
 cat /etc/inhand-release
+```
 
-cd ~
-git clone https://github.com/TexasInstruments/edgeai-tidl-tools.git
-cd edgeai-tidl-tools
-git checkout <TIDL_TAG>
+Set `TIDL_TAG` yourself to the tag the file shows, then run the
+commands. The check stops the block while the variable is empty:
+
+```bash
+: "${TIDL_TAG:?Set TIDL_TAG first}" && cd ~ && git clone https://github.com/TexasInstruments/edgeai-tidl-tools.git && cd edgeai-tidl-tools && git checkout "$TIDL_TAG"
 ```
 
 ## 2. Setup environment variables
@@ -36,12 +38,16 @@ export SOC=J721S2
 
 ## 3. Transfer compiled model artifacts
 
-Run this on the PC, where the models were compiled:
+Run this on the PC, where the models were compiled. Set `BOARD_USER` yourself
+to the account you created for the board and `BOARD_IP` to its address. The
+checks stop the pipeline while either variable is empty:
 
 ```bash
-cd ~/edgeai-tidl-tools/runtimes/examples
+: "${BOARD_USER:?Set BOARD_USER first}" && \
+: "${BOARD_IP:?Set BOARD_IP first}" && \
+cd ~/edgeai-tidl-tools/runtimes/examples && \
 tar -czf - data/ model-artifacts/ \
-  | ssh <username>@<board-ip> \
+  | ssh "$BOARD_USER@$BOARD_IP" \
       "cd ~/edgeai-tidl-tools/runtimes/examples && tar -xzf -"
 ```
 
