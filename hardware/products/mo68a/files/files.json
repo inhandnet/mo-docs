@@ -74,11 +74,11 @@
   {
    "category": "user_manual",
    "title": "User manual (PDF)",
-   "file": "Mo68A_user_manual_V1.0-20261226.pdf",
+   "file": "Mo68A_user_manual_V1.0-20261228.pdf",
    "version": "V1.0",
-   "date": "2026-12-26",
-   "bytes": 2769423,
-   "sha256": "2b3a165beca8173b93e441e205dfaabedb524fbfa97f06057e90d45043c9c0d2"
+   "date": "2026-12-28",
+   "bytes": 2808661,
+   "sha256": "98b0b0c8d8d65938d0bafbbf20560303262e92b292ad71928fa05f0116e81bd0"
   },
   {
    "category": "fcc_sdoc",

@@ -51,7 +51,7 @@ The operator reported 15–20 °C ambient before P3. The equipment was then move
 | P6 | Both DSPs and CPUs under load | C7x_1/MMA inference; C7x_2 7 × 7 convolution at 1920 × 1080; two CPU NEON workers | SSD-ResNet34 8000, 1200 × 1200 |
 | P7 | DSP/CPU load with camera processing | P6 plus independent USB 1080p MJPEG capture/decode (60 fps requested) and IMX219 1080p ISP/720p scaling (30 fps requested) | Same 8000 model; camera frames not used for inference |
 
-P3–P5 used TI's official AM68A YOLOX-S-Lite 8220 model (640 × 640, COCO, 283/283 nodes offloaded). P5's two camera streams shared the C7x_1/MMA inference path; they did not use one DSP per camera. The AM68A has two C7x DSPs and one MMA, not two equivalent TIDL/MMA inference engines.
+P3–P5 used TI's official AM68A YOLOX-S-Lite 8220 model (640 × 640, COCO, 283/283 nodes offloaded). P5's two camera streams shared the C7x_1/MMA inference path; they did not use one DSP per camera. TI TDA4VE88 has two C7x DSPs and one MMA, not two equivalent TIDL/MMA inference engines.
 
 P6/P7 added actual computation on both DSPs: official SSD-ResNet34 model 8000 on C7x_1/MMA (1200 × 1200, 176/176 nodes offloaded), and 7 × 7 image convolution on C7x_2. Two NEON arithmetic workers loaded the CPUs. Inputs varied deterministically; convolution output was checked pixel by pixel and inference outputs were checked for finite values. P7 camera capture/decode/ISP ran independently: those camera frames were not the inputs to the synthetic inference workload.
 

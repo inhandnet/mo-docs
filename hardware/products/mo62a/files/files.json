@@ -73,11 +73,11 @@
   {
    "category": "user_manual",
    "title": "User manual (PDF)",
-   "file": "Mo62A_user_manual_V1.1.3-20261226.pdf",
+   "file": "Mo62A_user_manual_V1.1.3-20261228.pdf",
    "version": "V1.1.3",
-   "date": "2026-12-26",
-   "bytes": 16300774,
-   "sha256": "39abcc1781d06feedb4db3400fdf473e72d9b3ad3d7153db1b9373f9ef84cbd5"
+   "date": "2026-12-28",
+   "bytes": 16320687,
+   "sha256": "f4d7e1fac9044fd4fcbefc1607787d021cfa3aa35d41788017f92d22a578275e"
   }
  ]
 }

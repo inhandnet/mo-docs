@@ -78,7 +78,7 @@ The AX210 needs a breakout board, two antennas and a PCIe overlay; see
 
 On the desktop, left-click the network icon, hover **Available networks**, pick
 the SSID and enter the password — NetworkManager saves it and reconnects after a
-reboot. From a terminal:
+reboot. In a terminal, set `WIFI_IFACE` to the wireless interface name on your board before running these commands:
 
 ```bash
 sudo nmcli device wifi list     # scan
@@ -87,5 +87,5 @@ sudo nmcli con add type wifi con-name "<name>" ssid "<SSID>" \
   wifi-sec.key-mgmt wpa-psk wifi-sec.psk "<password>"
 sudo nmcli con up "<name>"
 
-iw dev <interface> link         # signal, MCS and bitrate
+iw dev "${WIFI_IFACE:?Set WIFI_IFACE}" link         # signal, MCS and bitrate
 ```

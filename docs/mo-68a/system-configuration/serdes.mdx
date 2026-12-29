@@ -8,6 +8,10 @@ The SoC has one 4-lane SerDes block, shared by eDP, PCIe and USB 3.0
 SuperSpeed. Due to a hardware constraint, **at most two of the three can be
 active at a time**.
 
+Mo 68A ships with Mini DisplayPort (J9) and USB 3.0 working and PCIe turned
+off. Turning PCIe on gives up one of the two: keep the display and the USB
+ports drop to USB 2.0, or keep USB 3.0 and Mini DisplayPort goes dark.
+
 Which pair you want depends on your use case — each combination gives up the
 third. Choose your combination by editing `name_overlays` in `/boot/uEnv.txt`,
 followed by a reboot to make it take effect.
@@ -43,7 +47,7 @@ name_overlays=ti/k3-j721s2-vision-apps.dtbo ti/k3-j721s2-mo68a-disable-edp-for-p
 ```
 
 Save, run `sync`, then reboot;
-[Device tree overlays](./device-tree-overlays.mdx) covers the procedure and the
+[Device tree overlays](/docs/mo-68a/system-configuration/device-tree-overlays/) covers the procedure and the
 rest of the overlay set.
 
 ## Check what is active

@@ -48,6 +48,10 @@ camera module or a DSI display panel. **Different hardware variants support
 different functions on these two connectors**, so check your own board rather
 than take it for granted.
 
+The boards shipping now, `Mo68A-4G-DC` and `Mo68A-8G-DC`, are both wired the
+same way: J24 carries the DSI display and J25 carries the CSI-2 camera. This
+wiring is fixed in hardware — software cannot change it.
+
 The part number records it: the two letters after the memory size describe J24
 and then J25, where **D** is DSI only, **C** is CSI-2 only and **B** is both.
 
@@ -65,7 +69,7 @@ not work.
 ## SerDes lanes
 
 The two `disable-*-for-pcie` overlays are mutually exclusive — add at most one.
-[SerDes: eDP, PCIe and USB 3.0](./serdes.mdx) covers what each combination
+[SerDes: eDP, PCIe and USB 3.0](/docs/mo-68a/system-configuration/serdes/) covers what each combination
 costs.
 
 ## Change the overlays

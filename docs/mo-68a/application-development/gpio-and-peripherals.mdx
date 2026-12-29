@@ -74,10 +74,11 @@ done
 | MAIN I2C0 | `i2c@2000000` | Header pins 3 and 5 |
 | MAIN I2C1 | `i2c@2010000` | On-board EEPROM and RTC |
 
-Scan the bus the loop above reported for the header controller:
+Scan the bus the loop above reported for the header controller. Set `I2C_BUS`
+to that bus number first; the scan does not run while the variable is empty:
 
 ```bash
-i2cdetect -y <N>
+i2cdetect -y "${I2C_BUS:?Set I2C_BUS}"
 ```
 
 Addresses repeat across buses, so a scan result means nothing without the bus
@@ -97,4 +98,4 @@ stays reserved for system use.
 
 A HAT that needs a pin mux different from the default requires a device tree
 overlay; see
-[Device tree overlays](../system-configuration/device-tree-overlays.mdx).
+[Device tree overlays](/docs/mo-68a/system-configuration/device-tree-overlays/).

@@ -102,12 +102,12 @@ Outputs will be saved in
 
 [Run your first NPU demo](../../getting-started/first-npu-demo.mdx) sets the
 board up once. With that done, transfer models and compiled model artifacts to
-Mo 68A for on-device inference:
+Mo 68A for on-device inference. On your PC, set `BOARD_USER` and `BOARD_IP` to
+your board's login name and address:
 
 ```bash
-cd ~/edgeai-tidl-tools/runtimes/examples
-tar -czf - data/ model-artifacts/ \
-  | ssh <username>@<board-ip> \
+cd ~/edgeai-tidl-tools/runtimes/examples && tar -czf - data/ model-artifacts/ \
+  | ssh "${BOARD_USER:?Set BOARD_USER}@${BOARD_IP:?Set BOARD_IP}" \
       "cd ~/edgeai-tidl-tools/runtimes/examples && tar -xzf -"
 ```
 
