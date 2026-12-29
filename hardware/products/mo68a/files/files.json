@@ -7,11 +7,11 @@
   {
    "category": "datasheet",
    "title": "Datasheet",
-   "file": "Mo68A_datasheet_V1.1-20261026.pdf",
-   "version": "V1.1",
-   "date": "2026-10-26",
-   "bytes": 2179213,
-   "sha256": "199c2ea6ca5b813831cf1dcfe02d590f1c92a037729f9011751e0e47c5cc3608"
+   "file": "Mo68A_datasheet_V1.2-20261218.pdf",
+   "version": "V1.2",
+   "date": "2026-12-18",
+   "bytes": 2719432,
+   "sha256": "219ec25b390c75eee84240635664e2d65e72aeaa9a3707aad518c03678c89b27"
   },
   {
    "category": "schematic",
@@ -74,11 +74,11 @@
   {
    "category": "user_manual",
    "title": "User manual (PDF)",
-   "file": "Mo68A_user_manual_V1.0-20261228.pdf",
+   "file": "Mo68A_user_manual_V1.0-20261229.pdf",
    "version": "V1.0",
-   "date": "2026-12-28",
-   "bytes": 2808661,
-   "sha256": "98b0b0c8d8d65938d0bafbbf20560303262e92b292ad71928fa05f0116e81bd0"
+   "date": "2026-12-29",
+   "bytes": 2805440,
+   "sha256": "3eac7e57f0bc97b2a398c48c546d154148cb6dbc5573e2d12c7dca71eddd4afd"
   },
   {
    "category": "fcc_sdoc",
